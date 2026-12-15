@@ -12,7 +12,7 @@ export default function Teams() {
       {/* Hero */}
       <div className="py-16 lg:py-[91px]">
         <h1
-          className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-none"
+          className="text-h1 lg:text-display font-semibold leading-none"
           style={{ letterSpacing: '-2.88px' }}
         >
           {topTeam
@@ -29,24 +29,24 @@ export default function Teams() {
           return (
             <div
               key={team.id}
-              className="bg-[#e9e9e9] rounded-[4px] p-2 flex items-center justify-between h-14"
+              className="bg-grey-5 rounded-[4px] p-2 flex items-center justify-between h-14"
             >
               <div className="flex items-center gap-4">
                 <span className="text-[36px] leading-none">{team.flag}</span>
-                <p className="text-[24px] font-semibold leading-[1.1] tracking-[-0.02em]">
+                <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
                   {team.name}
                 </p>
               </div>
               <div className="flex items-center gap-3 shrink-0 ml-2">
                 {owner && (
-                  <p className="hidden sm:block text-[14px] leading-[1.7] text-[#0a0a0a]/50">
+                  <p className="hidden sm:block text-body leading-[1.7] text-tertiary">
                     {owner.name}
                   </p>
                 )}
-                <p className="text-[14px] leading-[1.7] text-[#0a0a0a]/40">
+                <p className="text-body leading-[1.7] text-tertiary">
                   #{team.fifaRank}
                 </p>
-                <p className="text-[14px] leading-[1.7] font-semibold text-[#0a0a0a]/50">
+                <p className="text-body leading-[1.7] font-semibold text-tertiary">
                   {MULTIPLIER_LABEL[team.tier]}
                 </p>
               </div>

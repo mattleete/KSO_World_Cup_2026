@@ -30,7 +30,7 @@ export default function Rules() {
     <div>
       <div className="py-16 lg:py-[91px]">
         <h1
-          className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-none"
+          className="text-h1 lg:text-display font-semibold leading-none"
           style={{ letterSpacing: '-2.88px' }}
         >
           Rules
@@ -40,10 +40,10 @@ export default function Rules() {
       <div className="pb-16 flex flex-col gap-10 max-w-2xl">
         {RULES.map(rule => (
           <div key={rule.heading} className="flex flex-col gap-3">
-            <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">
+            <p className="text-label font-medium uppercase tracking-label text-tertiary">
               {rule.heading}
             </p>
-            <p className="text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] whitespace-pre-line">
+            <p className="text-h3 font-semibold leading-[1.3] tracking-[-0.01em] whitespace-pre-line">
               {rule.body}
             </p>
           </div>

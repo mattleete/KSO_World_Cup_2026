@@ -129,14 +129,14 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
   return (
     <ModalShell onClose={onClose}>
       <div className="flex flex-col gap-5 max-h-[75vh] overflow-y-auto">
-        <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+        <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
           My Leagues
         </p>
 
-        {loading && <p className="text-[14px] text-[#0a0a0a]/40">Loading…</p>}
+        {loading && <p className="text-body text-tertiary">Loading…</p>}
 
         {!loading && memberships.length === 0 && (
-          <p className="text-[14px] text-[#0a0a0a]/40">You're not in any leagues yet.</p>
+          <p className="text-body text-tertiary">You're not in any leagues yet.</p>
         )}
 
         {!loading && memberships.length > 0 && (
@@ -148,31 +148,31 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
               const isTransferOpen = transferOpenId === m.group_id
               const isManageOpen = manageOpenId === m.group_id
               const members = otherMembers[m.group_id] || []
-              const divider = isActive ? 'border-white/10' : 'border-[#0a0a0a]/10'
+              const divider = isActive ? 'border-white/10' : 'border-ink/10'
               const linkColour = isActive
                 ? 'text-white/40 hover:text-white/70'
-                : 'text-[#0a0a0a]/30 hover:text-[#0a0a0a]/60'
+                : 'text-ink/30 hover:text-secondary'
 
               return (
                 <div
                   key={m.id}
                   className={`rounded-xl p-4 flex flex-col gap-3 ${
-                    isActive ? 'bg-[#0a0a0a] text-white' : 'bg-[#f7f7f7]'
+                    isActive ? 'bg-ink text-white' : 'bg-subtle'
                   }`}
                 >
                   {/* League name + badges */}
                   <div className="flex items-center justify-between gap-3">
-                    <p className={`text-[15px] font-semibold truncate ${isActive ? 'text-white' : ''}`}>
+                    <p className={`text-h3 font-semibold truncate ${isActive ? 'text-white' : ''}`}>
                       {m.groups?.name ?? 'Unnamed league'}
                     </p>
                     <div className="flex items-center gap-2 shrink-0">
                       {isCommissioner && (
-                        <span className={`text-[10px] font-medium uppercase tracking-[0.08em] ${isActive ? 'text-white/50' : 'text-[#0a0a0a]/40'}`}>
+                        <span className={`text-micro font-medium uppercase tracking-label ${isActive ? 'text-white/50' : 'text-tertiary'}`}>
                           Commissioner
                         </span>
                       )}
                       {isActive && (
-                        <span className="text-[10px] font-medium uppercase tracking-[0.08em] text-white/50">
+                        <span className="text-micro font-medium uppercase tracking-label text-white/50">
                           Active
                         </span>
                       )}
@@ -180,19 +180,19 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                   </div>
 
                   {/* Display name */}
-                  <p className={`text-[12px] ${isActive ? 'text-white/50' : 'text-[#0a0a0a]/40'}`}>
+                  <p className={`text-small ${isActive ? 'text-white/50' : 'text-tertiary'}`}>
                     Playing as {m.display_name}
                   </p>
 
                   {/* Invite code + switch */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <p className={`text-[12px] font-mono tracking-wider ${isActive ? 'text-white/70' : 'text-[#0a0a0a]/60'}`}>
+                      <p className={`text-small font-mono tracking-wider ${isActive ? 'text-white/70' : 'text-secondary'}`}>
                         {code}
                       </p>
                       <button
                         onClick={() => copyCode(code)}
-                        className={`text-[11px] font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer shrink-0 transition-opacity ${linkColour}`}
+                        className={`text-label font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer shrink-0 transition-opacity ${linkColour}`}
                       >
                         {copied === code ? 'Copied!' : 'Copy'}
                       </button>
@@ -201,7 +201,7 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                     {!isActive && (
                       <button
                         onClick={() => onSwitch({ group: m.groups, membership: m })}
-                        className="shrink-0 text-[11px] font-medium uppercase tracking-[0.06em] bg-[#0a0a0a] text-white rounded-lg px-3 py-1.5 cursor-pointer"
+                        className="shrink-0 text-label font-medium uppercase tracking-[0.06em] bg-ink text-white rounded-lg px-3 py-1.5 cursor-pointer"
                       >
                         Switch
                       </button>
@@ -216,19 +216,19 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                         <>
                           <button
                             onClick={() => (isTransferOpen ? setTransferOpenId(null) : openTransfer(m.group_id))}
-                            className={`text-[11px] font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer transition-opacity ${linkColour}`}
+                            className={`text-label font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer transition-opacity ${linkColour}`}
                           >
                             Transfer commissioner
                           </button>
                           <button
                             onClick={() => (isManageOpen ? setManageOpenId(null) : openManage(m.group_id))}
-                            className={`text-[11px] font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer transition-opacity ${linkColour}`}
+                            className={`text-label font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer transition-opacity ${linkColour}`}
                           >
                             Manage members
                           </button>
                           <button
                             onClick={() => { setActionError(null); setConfirm({ kind: 'delete', groupId: m.group_id, label: `Delete “${m.groups?.name}” and all its picks? This can’t be undone.` }) }}
-                            className="text-[11px] font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer text-red-500 hover:text-red-600 transition-colors"
+                            className="text-label font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer text-danger hover:text-danger transition-colors"
                           >
                             Delete league
                           </button>
@@ -236,7 +236,7 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                       ) : (
                         <button
                           onClick={() => { setActionError(null); setConfirm({ kind: 'leave', groupId: m.group_id, label: `Leave “${m.groups?.name}”?` }) }}
-                          className="text-[11px] font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer text-red-500 hover:text-red-600 transition-colors"
+                          className="text-label font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer text-danger hover:text-danger transition-colors"
                         >
                           Leave league
                         </button>
@@ -246,11 +246,11 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                     {/* Transfer panel */}
                     {isTransferOpen && (
                       <div className="flex flex-col gap-2">
-                        <p className={`text-[11px] font-medium uppercase tracking-[0.06em] ${isActive ? 'text-white/50' : 'text-[#0a0a0a]/40'}`}>
+                        <p className={`text-label font-medium uppercase tracking-[0.06em] ${isActive ? 'text-white/50' : 'text-tertiary'}`}>
                           Select new commissioner
                         </p>
                         {members.length === 0 ? (
-                          <p className={`text-[12px] ${isActive ? 'text-white/40' : 'text-[#0a0a0a]/40'}`}>
+                          <p className={`text-small ${isActive ? 'text-white/40' : 'text-tertiary'}`}>
                             No other members to transfer to.
                           </p>
                         ) : (
@@ -259,10 +259,10 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                               <button
                                 key={mem.id}
                                 onClick={() => setSelectedUserId(mem.user_id)}
-                                className={`text-left px-3 py-2 rounded-lg text-[13px] font-medium cursor-pointer border-none transition-colors ${
+                                className={`text-left px-3 py-2 rounded-lg text-body font-medium cursor-pointer border-none transition-colors ${
                                   selectedUserId === mem.user_id
-                                    ? isActive ? 'bg-white text-[#0a0a0a]' : 'bg-[#0a0a0a] text-white'
-                                    : isActive ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-[#0a0a0a]/8 text-[#0a0a0a] hover:bg-[#0a0a0a]/15'
+                                    ? isActive ? 'bg-white text-primary' : 'bg-ink text-white'
+                                    : isActive ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-ink/8 text-primary hover:bg-ink/15'
                                 }`}
                               >
                                 {mem.display_name}
@@ -275,13 +275,13 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                             <button
                               onClick={() => confirmTransfer(m.group_id)}
                               disabled={!selectedUserId || transferring}
-                              className="text-[11px] font-medium uppercase tracking-[0.06em] bg-green-600 text-white rounded-lg px-3 py-1.5 cursor-pointer disabled:opacity-40"
+                              className="text-label font-medium uppercase tracking-[0.06em] bg-success text-white rounded-lg px-3 py-1.5 cursor-pointer disabled:opacity-40"
                             >
                               {transferring ? 'Transferring…' : 'Confirm transfer'}
                             </button>
                             <button
                               onClick={() => { setTransferOpenId(null); setSelectedUserId(null) }}
-                              className={`text-[11px] font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer ${isActive ? 'text-white/40' : 'text-[#0a0a0a]/30'}`}
+                              className={`text-label font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer ${isActive ? 'text-white/40' : 'text-ink/30'}`}
                             >
                               Cancel
                             </button>
@@ -293,11 +293,11 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                     {/* Manage members panel */}
                     {isManageOpen && (
                       <div className="flex flex-col gap-2">
-                        <p className={`text-[11px] font-medium uppercase tracking-[0.06em] ${isActive ? 'text-white/50' : 'text-[#0a0a0a]/40'}`}>
+                        <p className={`text-label font-medium uppercase tracking-[0.06em] ${isActive ? 'text-white/50' : 'text-tertiary'}`}>
                           Members
                         </p>
                         {members.length === 0 ? (
-                          <p className={`text-[12px] ${isActive ? 'text-white/40' : 'text-[#0a0a0a]/40'}`}>
+                          <p className={`text-small ${isActive ? 'text-white/40' : 'text-tertiary'}`}>
                             No other members yet.
                           </p>
                         ) : (
@@ -305,12 +305,12 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                             {members.map(mem => (
                               <div
                                 key={mem.id}
-                                className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg ${isActive ? 'bg-white/10' : 'bg-[#0a0a0a]/8'}`}
+                                className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg ${isActive ? 'bg-white/10' : 'bg-ink/8'}`}
                               >
-                                <p className={`text-[13px] font-medium truncate ${isActive ? 'text-white' : ''}`}>{mem.display_name}</p>
+                                <p className={`text-body font-medium truncate ${isActive ? 'text-white' : ''}`}>{mem.display_name}</p>
                                 <button
                                   onClick={() => { setActionError(null); setConfirm({ kind: 'remove', groupId: m.group_id, memberId: mem.id, label: `Remove ${mem.display_name} from the league?` }) }}
-                                  className="shrink-0 text-[11px] font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer text-red-500 hover:text-red-600 transition-colors"
+                                  className="shrink-0 text-label font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer text-danger hover:text-danger transition-colors"
                                 >
                                   Remove
                                 </button>
@@ -324,19 +324,19 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                     {/* Inline confirm for this card's destructive action */}
                     {confirm && confirm.groupId === m.group_id && (
                       <div className={`rounded-lg p-3 flex flex-col gap-2 ${isActive ? 'bg-white/10' : 'bg-white'}`}>
-                        <p className={`text-[13px] ${isActive ? 'text-white' : 'text-[#0a0a0a]'}`}>{confirm.label}</p>
+                        <p className={`text-body ${isActive ? 'text-white' : 'text-primary'}`}>{confirm.label}</p>
                         <div className="flex gap-2">
                           <button
                             onClick={runConfirm}
                             disabled={busy}
-                            className="text-[11px] font-medium uppercase tracking-[0.06em] bg-red-600 text-white rounded-lg px-3 py-1.5 cursor-pointer disabled:opacity-40"
+                            className="text-label font-medium uppercase tracking-[0.06em] bg-danger text-white rounded-lg px-3 py-1.5 cursor-pointer disabled:opacity-40"
                           >
                             {busy ? 'Working…' : 'Confirm'}
                           </button>
                           <button
                             onClick={() => setConfirm(null)}
                             disabled={busy}
-                            className={`text-[11px] font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer ${isActive ? 'text-white/40' : 'text-[#0a0a0a]/40'}`}
+                            className={`text-label font-medium uppercase tracking-[0.06em] bg-transparent border-none cursor-pointer ${isActive ? 'text-white/40' : 'text-tertiary'}`}
                           >
                             Cancel
                           </button>
@@ -345,7 +345,7 @@ export default function MyLeaguesModal({ user, context, onSwitch, onClose }) {
                     )}
 
                     {actionError && (confirm?.groupId === m.group_id || transferOpenId === m.group_id) && (
-                      <p className="text-red-500 text-[12px]">{actionError}</p>
+                      <p className="text-danger text-small">{actionError}</p>
                     )}
                   </div>
                 </div>

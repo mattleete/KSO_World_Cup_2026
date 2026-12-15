@@ -34,7 +34,7 @@ export function MatchDateGroups({ matches, ownerByTeamName, myTeamNames }) {
     <div className="flex flex-col gap-6">
       {groups.map(g => (
         <div key={g.key} className="flex flex-col gap-3">
-          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">
+          <p className="text-label font-medium uppercase tracking-label text-tertiary">
             {g.date ? shortDayLabel(g.date) : 'Date TBC'}
           </p>
           <MatchGrid matches={g.matches} ownerByTeamName={ownerByTeamName} myTeamNames={myTeamNames} />
@@ -59,19 +59,19 @@ export default function MatchCard({ match, ownerByTeamName, mine = false }) {
   // Always render a border so the live green border doesn't change card size
   // relative to its neighbours in the grid.
   const cardClass = live
-    ? 'bg-[#f7f7f7] border border-green-500'
+    ? 'bg-subtle border border-success'
     : complete
-      ? 'bg-[#e0e0e0] border border-transparent'
-      : 'bg-[#f7f7f7] border border-transparent'
-  const mineClass = mine ? 'ring-1 ring-[#0a0a0a]/30' : ''
+      ? 'bg-grey-4 border border-transparent'
+      : 'bg-subtle border border-transparent'
+  const mineClass = mine ? 'ring-1 ring-ink/30' : ''
 
   return (
     <div className={`rounded-[6px] px-4 py-3 flex flex-col gap-3 ${cardClass} ${mineClass}`}>
       {/* Stage · status on the left; date · kickoff time (AEST) top-right */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
-          {live && <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse shrink-0" />}
-          <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40 truncate">
+          {live && <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse shrink-0" />}
+          <p className="text-micro font-medium uppercase tracking-label text-tertiary truncate">
             {live
               ? `${match.stage ?? 'TBC'} · Live`
               : complete
@@ -82,7 +82,7 @@ export default function MatchCard({ match, ownerByTeamName, mine = false }) {
           </p>
         </div>
         {match.date && (
-          <p className="text-[10px] font-medium text-[#0a0a0a]/40 text-right shrink-0 whitespace-nowrap">
+          <p className="text-micro font-medium text-tertiary text-right shrink-0 whitespace-nowrap">
             {shortDayLabel(match.date)} · {toAESTTimeLabel(match.date)}
           </p>
         )}
@@ -92,34 +92,34 @@ export default function MatchCard({ match, ownerByTeamName, mine = false }) {
       <div className="flex items-center gap-2">
         <div className="flex-1 flex flex-col items-start gap-0.5 min-w-0">
           <span className="text-[22px] leading-none">{homeTeam?.flag ?? '🏳️'}</span>
-          <p className="text-[13px] font-semibold leading-tight truncate w-full">{homeTeam?.displayName ?? match.team1 ?? 'TBC'}</p>
+          <p className="text-body font-semibold leading-tight truncate w-full">{homeTeam?.displayName ?? match.team1 ?? 'TBC'}</p>
         </div>
 
         <div className="flex flex-col items-center shrink-0 min-w-[52px]">
           {hasScore ? (
-            <p className="text-[20px] font-semibold tracking-[-0.02em] leading-none text-[#0a0a0a]">
+            <p className="text-h2 font-semibold tracking-[-0.02em] leading-none text-primary">
               {match.score1}–{match.score2}
             </p>
           ) : (
-            <p className="text-[12px] font-medium text-[#0a0a0a]/30 uppercase tracking-[0.06em]">vs</p>
+            <p className="text-small font-medium text-ink/30 uppercase tracking-[0.06em]">vs</p>
           )}
         </div>
 
         <div className="flex-1 flex flex-col items-end gap-0.5 min-w-0">
           <span className="text-[22px] leading-none">{awayTeam?.flag ?? '🏳️'}</span>
-          <p className="text-[13px] font-semibold leading-tight truncate w-full text-right">{awayTeam?.displayName ?? match.team2 ?? 'TBC'}</p>
+          <p className="text-body font-semibold leading-tight truncate w-full text-right">{awayTeam?.displayName ?? match.team2 ?? 'TBC'}</p>
         </div>
       </div>
 
       {/* Owner names + points (only when at least one team is owned) */}
       {(homeOwnerName || awayOwnerName) && (
-        <div className="flex items-start justify-between pt-2 border-t border-[#0a0a0a]/10">
+        <div className="flex items-start justify-between pt-2 border-t border-ink/10">
           <div className="flex flex-col gap-0.5 min-w-0">
             {homeOwnerName ? (
               <>
-                <p className="text-[11px] font-medium text-[#0a0a0a]/60 truncate">{homeOwnerName}</p>
+                <p className="text-label font-medium text-secondary truncate">{homeOwnerName}</p>
                 {complete && (
-                  <p className="text-[11px] text-[#0a0a0a]/40">{calcMatchPoints(match.team1, match)} pts</p>
+                  <p className="text-label text-tertiary">{calcMatchPoints(match.team1, match)} pts</p>
                 )}
               </>
             ) : <span />}
@@ -127,9 +127,9 @@ export default function MatchCard({ match, ownerByTeamName, mine = false }) {
           <div className="flex flex-col gap-0.5 items-end min-w-0">
             {awayOwnerName ? (
               <>
-                <p className="text-[11px] font-medium text-[#0a0a0a]/60 truncate">{awayOwnerName}</p>
+                <p className="text-label font-medium text-secondary truncate">{awayOwnerName}</p>
                 {complete && (
-                  <p className="text-[11px] text-[#0a0a0a]/40 text-right">{calcMatchPoints(match.team2, match)} pts</p>
+                  <p className="text-label text-tertiary text-right">{calcMatchPoints(match.team2, match)} pts</p>
                 )}
               </>
             ) : <span />}

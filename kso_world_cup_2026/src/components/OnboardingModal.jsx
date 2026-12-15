@@ -55,10 +55,10 @@ export default function OnboardingModal({ user, inviteCode, onDone, onSkip }) {
       <div className="bg-white rounded-2xl p-8 w-full max-w-md mx-4">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+            <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
               Welcome
             </p>
-            <p className="text-[#0a0a0a]/50 text-[15px]">
+            <p className="text-tertiary text-h3">
               Set your name and optionally join a league to get started.
             </p>
           </div>
@@ -70,20 +70,20 @@ export default function OnboardingModal({ user, inviteCode, onDone, onSkip }) {
               value={name}
               onChange={e => setName(e.target.value)}
               autoFocus
-              className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20"
+              className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20"
             />
             <input
               type="text"
               placeholder="League invite code (optional)"
               value={code}
               onChange={e => setCode(e.target.value.toUpperCase())}
-              className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20 tracking-wider"
+              className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20 tracking-wider"
             />
-            {error && <p className="text-red-500 text-[14px]">{error}</p>}
+            {error && <p className="text-danger text-body">{error}</p>}
             <button
               type="submit"
               disabled={loading || !name.trim()}
-              className="bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+              className="bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
             >
               {loading ? 'Saving…' : 'Get started'}
             </button>
@@ -91,7 +91,7 @@ export default function OnboardingModal({ user, inviteCode, onDone, onSkip }) {
 
           <button
             onClick={onSkip}
-            className="text-[13px] text-[#0a0a0a]/40 hover:text-[#0a0a0a]/70 bg-transparent border-none cursor-pointer transition-colors text-center"
+            className="text-body text-tertiary hover:text-secondary bg-transparent border-none cursor-pointer transition-colors text-center"
           >
             Skip for now
           </button>

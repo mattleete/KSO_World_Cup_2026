@@ -15,7 +15,7 @@ const STATUS_LABEL = {
 function Hero({ children }) {
   return (
     <div className="py-10 lg:py-14">
-      <h1 className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-none" style={{ letterSpacing: '-2.88px' }}>
+      <h1 className="text-h1 lg:text-display font-semibold leading-none" style={{ letterSpacing: '-2.88px' }}>
         {children}
       </h1>
     </div>
@@ -92,10 +92,10 @@ export default function Admin({ context, session }) {
   }
 
   if (loading) {
-    return <div><Hero>Admin</Hero><p className="text-[14px] text-[#0a0a0a]/50">Loading…</p></div>
+    return <div><Hero>Admin</Hero><p className="text-body text-tertiary">Loading…</p></div>
   }
   if (error) {
-    return <div><Hero>Admin</Hero><p className="text-[14px] text-red-600">Couldn't load — {error}</p></div>
+    return <div><Hero>Admin</Hero><p className="text-body text-danger">Couldn't load — {error}</p></div>
   }
 
   // ── Derived ──────────────────────────────────────────────────────────────
@@ -230,29 +230,29 @@ export default function Admin({ context, session }) {
       <Hero>Admin</Hero>
 
       {notice && (
-        <p className="mb-4 text-[13px] text-green-700 bg-green-50 rounded-lg px-4 py-2">{notice}</p>
+        <p className="mb-4 text-body text-success bg-success-subtle rounded-lg px-4 py-2">{notice}</p>
       )}
 
       {/* League summary header */}
       {isCommissioner && (
-        <div className="bg-[#f7f7f7] rounded-lg p-5 mb-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+        <div className="bg-subtle rounded-lg p-5 mb-10 flex flex-wrap items-center gap-x-8 gap-y-3">
           <div className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.08em] text-[#0a0a0a]/40">League</span>
-            <span className="text-[16px] font-semibold">{context.group.name}</span>
+            <span className="text-micro uppercase tracking-label text-tertiary">League</span>
+            <span className="text-h3 font-semibold">{context.group.name}</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.08em] text-[#0a0a0a]/40">Invite code</span>
-            <button onClick={copyCode} className="text-[16px] font-mono text-left bg-transparent border-none cursor-pointer p-0 hover:text-[#0a0a0a]/60 transition-colors">
-              {context.group.invite_code} <span className="text-[11px] text-[#0a0a0a]/40">{copied ? '✓ copied' : 'copy'}</span>
+            <span className="text-micro uppercase tracking-label text-tertiary">Invite code</span>
+            <button onClick={copyCode} className="text-h3 font-mono text-left bg-transparent border-none cursor-pointer p-0 hover:text-secondary transition-colors">
+              {context.group.invite_code} <span className="text-label text-tertiary">{copied ? '✓ copied' : 'copy'}</span>
             </button>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.08em] text-[#0a0a0a]/40">Players</span>
-            <span className="text-[16px] font-semibold">{members.length}</span>
+            <span className="text-micro uppercase tracking-label text-tertiary">Players</span>
+            <span className="text-h3 font-semibold">{members.length}</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[10px] uppercase tracking-[0.08em] text-[#0a0a0a]/40">Draft</span>
-            <span className="text-[16px] font-semibold">{STATUS_LABEL[status] || status}</span>
+            <span className="text-micro uppercase tracking-label text-tertiary">Draft</span>
+            <span className="text-h3 font-semibold">{STATUS_LABEL[status] || status}</span>
           </div>
         </div>
       )}
@@ -260,30 +260,30 @@ export default function Admin({ context, session }) {
       {/* ── Section A — Players & picks ── */}
       {isCommissioner && (
         <section className="mb-12">
-          <h2 className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40 mb-3">Players &amp; picks</h2>
+          <h2 className="text-body font-medium uppercase tracking-label text-tertiary mb-3">Players &amp; picks</h2>
           {!draftSession && (
-            <p className="text-[14px] text-[#0a0a0a]/50 mb-3">The draft hasn’t started — teams will appear here once it does.</p>
+            <p className="text-body text-tertiary mb-3">The draft hasn’t started — teams will appear here once it does.</p>
           )}
           <div className="flex flex-col gap-2">
             {members.map(member => {
               const myPicks = (picksByMember[member.id] || []).slice().sort((a, b) => a.pick_number - b.pick_number)
               return (
-                <div key={member.id} className="bg-[#f7f7f7] rounded-lg p-4">
+                <div key={member.id} className="bg-subtle rounded-lg p-4">
                   <div className="flex items-center justify-between gap-3 mb-2">
-                    <span className="text-[16px] font-semibold">{member.display_name}</span>
+                    <span className="text-h3 font-semibold">{member.display_name}</span>
                     <div className="flex items-center gap-2 shrink-0">
                       {draftSession && (
                         <button onClick={() => setModal({ kind: 'addPick', member })}
-                          className="text-[11px] uppercase tracking-[0.08em] text-[#0a0a0a]/50 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer p-1">
+                          className="text-label uppercase tracking-label text-tertiary hover:text-primary bg-transparent border-none cursor-pointer p-1">
                           + Team
                         </button>
                       )}
                       <button onClick={() => setModal({ kind: 'rename', member })}
-                        className="text-[11px] uppercase tracking-[0.08em] text-[#0a0a0a]/50 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer p-1">
+                        className="text-label uppercase tracking-label text-tertiary hover:text-primary bg-transparent border-none cursor-pointer p-1">
                         Rename
                       </button>
                       <button onClick={() => confirmRemovePlayer(member)}
-                        className="text-[11px] uppercase tracking-[0.08em] text-red-600/70 hover:text-red-600 bg-transparent border-none cursor-pointer p-1">
+                        className="text-label uppercase tracking-label text-danger/70 hover:text-danger bg-transparent border-none cursor-pointer p-1">
                         Remove
                       </button>
                     </div>
@@ -294,16 +294,16 @@ export default function Admin({ context, session }) {
                         const t = getTeamById(p.team_id)
                         return (
                           <button key={p.id} onClick={() => setModal({ kind: 'editPick', pick: p })}
-                            className="flex items-center gap-1.5 bg-white rounded-md px-2.5 py-1.5 cursor-pointer hover:bg-[#efefef] transition-colors">
+                            className="flex items-center gap-1.5 bg-white rounded-md px-2.5 py-1.5 cursor-pointer hover:bg-subtle transition-colors">
                             <span className="text-[15px] leading-none">{t?.flag}</span>
-                            <span className="text-[12px] font-medium">{t?.displayName ?? t?.name ?? `#${p.team_id}`}</span>
-                            <span className="text-[10px] text-[#0a0a0a]/30">edit</span>
+                            <span className="text-small font-medium">{t?.displayName ?? t?.name ?? `#${p.team_id}`}</span>
+                            <span className="text-micro text-ink/30">edit</span>
                           </button>
                         )
                       })}
                     </div>
                   ) : (
-                    <p className="text-[12px] text-[#0a0a0a]/40">No teams yet.</p>
+                    <p className="text-small text-tertiary">No teams yet.</p>
                   )}
                 </div>
               )
@@ -315,10 +315,10 @@ export default function Admin({ context, session }) {
       {/* ── Section B — Games & scores ── */}
       <section className="mb-12">
         <div className="flex items-center justify-between gap-3 mb-3">
-          <h2 className="text-[13px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">Games &amp; scores</h2>
+          <h2 className="text-body font-medium uppercase tracking-label text-tertiary">Games &amp; scores</h2>
           {isSuperadmin && (
             <button onClick={() => setModal({ kind: 'score', prefill: {} })}
-              className="text-[11px] font-medium uppercase tracking-[0.08em] bg-[#0a0a0a] text-white rounded-lg px-3 py-2 cursor-pointer">
+              className="text-label font-medium uppercase tracking-label bg-ink text-white rounded-lg px-3 py-2 cursor-pointer">
               + Add result
             </button>
           )}
@@ -329,25 +329,25 @@ export default function Admin({ context, session }) {
             const played = row.score1 != null && row.score2 != null
             const canEdit = isSuperadmin && row.team1 && row.team2
             return (
-              <div key={row.key} className="bg-[#f7f7f7] rounded-lg px-4 py-3 flex items-center gap-3">
-                <span className="text-[10px] uppercase tracking-[0.08em] text-[#0a0a0a]/40 w-28 shrink-0 truncate">{row.stage || '—'}</span>
-                <span className="flex-1 text-[14px] text-right truncate">{row.team1 ? getDisplayName(row.team1) : 'TBC'}</span>
-                <span className="text-[14px] font-semibold tabular-nums w-14 text-center">
+              <div key={row.key} className="bg-subtle rounded-lg px-4 py-3 flex items-center gap-3">
+                <span className="text-micro uppercase tracking-label text-tertiary w-28 shrink-0 truncate">{row.stage || '—'}</span>
+                <span className="flex-1 text-body text-right truncate">{row.team1 ? getDisplayName(row.team1) : 'TBC'}</span>
+                <span className="text-body font-semibold tabular-nums w-14 text-center">
                   {played ? `${row.score1}–${row.score2}` : '–'}
                 </span>
-                <span className="flex-1 text-[14px] truncate">{row.team2 ? getDisplayName(row.team2) : 'TBC'}</span>
+                <span className="flex-1 text-body truncate">{row.team2 ? getDisplayName(row.team2) : 'TBC'}</span>
                 {row.manual && (
-                  <span className="text-[9px] uppercase tracking-[0.08em] text-[#0a0a0a]/40 bg-[#e9e9e9] rounded px-1.5 py-0.5 shrink-0">Manual</span>
+                  <span className="text-micro uppercase tracking-label text-tertiary bg-grey-5 rounded px-1.5 py-0.5 shrink-0">Manual</span>
                 )}
                 {canEdit && (
                   <div className="flex items-center gap-1 shrink-0">
                     <button onClick={() => setModal({ kind: 'score', prefill: { id: row.manualId ?? null, team1: row.team1, team2: row.team2, stage: row.stage, score1: row.score1, score2: row.score2 } })}
-                      className="text-[11px] uppercase tracking-[0.08em] text-[#0a0a0a]/50 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer p-1">
+                      className="text-label uppercase tracking-label text-tertiary hover:text-primary bg-transparent border-none cursor-pointer p-1">
                       {row.manual ? 'Edit' : 'Enter'}
                     </button>
                     {row.manual && (
                       <button onClick={() => confirmRemoveOverride(row)}
-                        className="text-[11px] uppercase tracking-[0.08em] text-red-600/70 hover:text-red-600 bg-transparent border-none cursor-pointer p-1">
+                        className="text-label uppercase tracking-label text-danger/70 hover:text-danger bg-transparent border-none cursor-pointer p-1">
                         ✕
                       </button>
                     )}
@@ -357,7 +357,7 @@ export default function Admin({ context, session }) {
             )
           })}
           {gameRows.length === 0 && (
-            <p className="text-[14px] text-[#0a0a0a]/50">No games yet.</p>
+            <p className="text-body text-tertiary">No games yet.</p>
           )}
         </div>
       </section>
@@ -365,24 +365,24 @@ export default function Admin({ context, session }) {
       {/* ── Section C — Reset / testing controls ── */}
       {(isCommissioner || isSuperadmin) && (
         <section>
-          <h2 className="text-[13px] font-medium uppercase tracking-[0.08em] text-red-600/60 mb-3">Danger zone</h2>
-          <div className="border border-red-200 rounded-lg p-4 flex flex-wrap gap-2">
+          <h2 className="text-body font-medium uppercase tracking-label text-danger/60 mb-3">Danger zone</h2>
+          <div className="border border-danger/30 rounded-lg p-4 flex flex-wrap gap-2">
             {isCommissioner && (
               <button onClick={confirmResetDraft}
-                className="text-[12px] font-medium uppercase tracking-[0.08em] border border-red-300 text-red-600 rounded-lg px-3 py-2 cursor-pointer hover:bg-red-50 bg-transparent transition-colors">
+                className="text-small font-medium uppercase tracking-label border border-danger/30 text-danger rounded-lg px-3 py-2 cursor-pointer hover:bg-danger-subtle bg-transparent transition-colors">
                 Reset draft
               </button>
             )}
             {isCommissioner && (
               <button onClick={confirmScramble} disabled={!draftSession || hasPicks}
                 title={!draftSession ? 'Start the draft first' : hasPicks ? 'Picks already made' : ''}
-                className="text-[12px] font-medium uppercase tracking-[0.08em] border border-red-300 text-red-600 rounded-lg px-3 py-2 cursor-pointer hover:bg-red-50 bg-transparent transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                className="text-small font-medium uppercase tracking-label border border-danger/30 text-danger rounded-lg px-3 py-2 cursor-pointer hover:bg-danger-subtle bg-transparent transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
                 Scramble draft order
               </button>
             )}
             {isSuperadmin && (
               <button onClick={confirmResetScores}
-                className="text-[12px] font-medium uppercase tracking-[0.08em] border border-red-300 text-red-600 rounded-lg px-3 py-2 cursor-pointer hover:bg-red-50 bg-transparent transition-colors">
+                className="text-small font-medium uppercase tracking-label border border-danger/30 text-danger rounded-lg px-3 py-2 cursor-pointer hover:bg-danger-subtle bg-transparent transition-colors">
                 Reset all scores
               </button>
             )}

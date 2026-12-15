@@ -101,8 +101,8 @@ export default function App() {
     if (activeTab === 'picks') {
       if (session === undefined) return null
       if (!session) return (
-        <p className="text-[16px] text-[#0a0a0a]/50">
-          <button onClick={() => setModal('login')} className="text-[#0a0a0a] underline bg-transparent border-none cursor-pointer">Log in</button>{' '}
+        <p className="text-h3 text-tertiary">
+          <button onClick={() => setModal('login')} className="text-primary underline bg-transparent border-none cursor-pointer">Log in</button>{' '}
           to see your picks and points.
         </p>
       )
@@ -122,8 +122,8 @@ export default function App() {
     if (activeTab === 'draft') {
       if (session === undefined) return null
       if (!session) return (
-        <p className="text-[16px] text-[#0a0a0a]/50">
-          <button onClick={() => setModal('login')} className="text-[#0a0a0a] underline bg-transparent border-none cursor-pointer">Log in</button>{' '}
+        <p className="text-h3 text-tertiary">
+          <button onClick={() => setModal('login')} className="text-primary underline bg-transparent border-none cursor-pointer">Log in</button>{' '}
           to access the draft.
         </p>
       )
@@ -136,8 +136,8 @@ export default function App() {
     if (activeTab === 'admin') {
       if (session === undefined) return null
       if (!session) return (
-        <p className="text-[16px] text-[#0a0a0a]/50">
-          <button onClick={() => setModal('login')} className="text-[#0a0a0a] underline bg-transparent border-none cursor-pointer">Log in</button>{' '}
+        <p className="text-h3 text-tertiary">
+          <button onClick={() => setModal('login')} className="text-primary underline bg-transparent border-none cursor-pointer">Log in</button>{' '}
           to access admin.
         </p>
       )

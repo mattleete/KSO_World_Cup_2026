@@ -115,36 +115,36 @@ function WaitingRoom({ group, membership, members, isCommissioner, onStartDraft,
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <h1 className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.1] tracking-[-0.02em]">
+        <h1 className="text-h1 lg:text-display font-semibold leading-[1.1] tracking-[-0.02em]">
           {group.name}
         </h1>
-        <p className="text-[#0a0a0a]/50 text-[16px]">
-          Playing as <span className="text-[#0a0a0a]">{membership.display_name}</span>
+        <p className="text-tertiary text-h3">
+          Playing as <span className="text-primary">{membership.display_name}</span>
           {' · '}
-          Invite code: <span className="text-[#0a0a0a] font-mono">{group.invite_code}</span>
+          Invite code: <span className="text-primary font-mono">{group.invite_code}</span>
         </p>
       </div>
 
       {/* Member list — shown in pick order */}
       <div className="flex flex-col gap-2 max-w-sm">
-        <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">
+        <p className="text-label font-medium uppercase tracking-label text-tertiary">
           {members.length} {members.length === 1 ? 'player' : 'players'} joined · pick order
         </p>
         {orderedMembers.map((m, i) => (
-          <div key={m.id} className="bg-[#e9e9e9] rounded-lg px-4 py-3 flex items-center justify-between">
+          <div key={m.id} className="bg-grey-5 rounded-lg px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="text-[12px] text-[#0a0a0a]/30 tabular-nums w-5 shrink-0">{i + 1}</span>
-              <p className="text-[16px] font-medium truncate">{m.display_name}</p>
+              <span className="text-small text-ink/30 tabular-nums w-5 shrink-0">{i + 1}</span>
+              <p className="text-h3 font-medium truncate">{m.display_name}</p>
             </div>
             {m.id === membership.id && (
-              <p className="text-[12px] text-[#0a0a0a]/40 uppercase tracking-[0.08em] shrink-0">You</p>
+              <p className="text-small text-tertiary uppercase tracking-label shrink-0">You</p>
             )}
           </div>
         ))}
         {isCommissioner && members.length > 1 && (
           <button
             onClick={() => setConfirmingScramble(true)}
-            className="self-start bg-[#e9e9e9] rounded-lg px-3 py-2 text-[13px] font-medium cursor-pointer hover:bg-[#d8d8d8] transition-colors"
+            className="self-start bg-grey-5 rounded-lg px-3 py-2 text-body font-medium cursor-pointer hover:bg-grey-4 transition-colors"
           >
             Scramble draft order
           </button>
@@ -153,22 +153,22 @@ function WaitingRoom({ group, membership, members, isCommissioner, onStartDraft,
 
       {isCommissioner ? (
         <div className="flex flex-col gap-3 max-w-sm">
-          <p className="text-[14px] text-[#0a0a0a]/50">
-            When everyone has joined, start the draft. Pick order is assigned as a snake draft. <span className="text-[#0a0a0a]/70">No one can join after the draft starts.</span>
+          <p className="text-body text-tertiary">
+            When everyone has joined, start the draft. Pick order is assigned as a snake draft. <span className="text-secondary">No one can join after the draft starts.</span>
           </p>
           {members.length > 0 && (() => {
             const perPlayer = Math.floor(TEAMS.length / members.length)
             const unused = TEAMS.length - perPlayer * members.length
             return (
-              <p className="text-[14px] text-[#0a0a0a]/50">
-                With <span className="text-[#0a0a0a]">{members.length}</span> {members.length === 1 ? 'player' : 'players'}, each drafts{' '}
-                <span className="text-[#0a0a0a]">{perPlayer}</span> {perPlayer === 1 ? 'team' : 'teams'}
-                {unused > 0 && <> · <span className="text-[#0a0a0a]">{unused}</span> {unused === 1 ? 'team' : 'teams'} will be unused</>}.
+              <p className="text-body text-tertiary">
+                With <span className="text-primary">{members.length}</span> {members.length === 1 ? 'player' : 'players'}, each drafts{' '}
+                <span className="text-primary">{perPlayer}</span> {perPlayer === 1 ? 'team' : 'teams'}
+                {unused > 0 && <> · <span className="text-primary">{unused}</span> {unused === 1 ? 'team' : 'teams'} will be unused</>}.
               </p>
             )
           })()}
           <div className="flex flex-col gap-1">
-            <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">
+            <p className="text-label font-medium uppercase tracking-label text-tertiary">
               Expected number of players
             </p>
             <input
@@ -177,17 +177,17 @@ function WaitingRoom({ group, membership, members, isCommissioner, onStartDraft,
               placeholder="e.g. 24"
               value={expectedCount}
               onChange={e => updateExpected(e.target.value)}
-              className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none"
+              className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none"
             />
           </div>
           <div className="flex flex-col gap-1">
-            <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">
+            <p className="text-label font-medium uppercase tracking-label text-tertiary">
               Time per pick
             </p>
             <select
               value={timeoutSeconds}
               onChange={e => onTimeoutChange(Number(e.target.value))}
-              className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] outline-none cursor-pointer"
+              className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary outline-none cursor-pointer"
             >
               {TIMEOUT_OPTIONS.map(opt => (
                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -196,40 +196,40 @@ function WaitingRoom({ group, membership, members, isCommissioner, onStartDraft,
           </div>
 
           {expectedValid && !countMatches && (
-            <p className="text-[14px] text-[#0a0a0a]/50">
+            <p className="text-body text-tertiary">
               {tooMany
                 ? `${members.length} players have joined but you expected ${expected}. Check the list above before starting.`
                 : `Waiting for ${expected - members.length} more ${expected - members.length === 1 ? 'player' : 'players'} (${members.length}/${expected} joined).`}
             </p>
           )}
 
-          {error && <p className="text-red-500 text-[14px]">{error}</p>}
+          {error && <p className="text-danger text-body">{error}</p>}
 
           {!confirming ? (
             <button
               onClick={() => setConfirming(true)}
               disabled={starting || !countMatches}
-              className="bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+              className="bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
             >
               Start draft
             </button>
           ) : (
-            <div className="flex flex-col gap-2 bg-[#f7f7f7] rounded-lg p-4">
-              <p className="text-[14px] text-[#0a0a0a]">
+            <div className="flex flex-col gap-2 bg-subtle rounded-lg p-4">
+              <p className="text-body text-primary">
                 Start the draft with <span className="font-semibold">{members.length} players</span>? No one can join after this.
               </p>
               <div className="flex gap-2">
                 <button
                   onClick={() => onStartDraft(orderedMembers.map(m => m.id))}
                   disabled={starting}
-                  className="bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+                  className="bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
                 >
                   {starting ? 'Starting…' : 'Yes, start draft'}
                 </button>
                 <button
                   onClick={() => setConfirming(false)}
                   disabled={starting}
-                  className="text-[14px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer px-4"
+                  className="text-body font-medium uppercase tracking-label text-tertiary hover:text-primary bg-transparent border-none cursor-pointer px-4"
                 >
                   Cancel
                 </button>
@@ -238,7 +238,7 @@ function WaitingRoom({ group, membership, members, isCommissioner, onStartDraft,
           )}
         </div>
       ) : (
-        <p className="text-[#0a0a0a]/50 text-[16px]">
+        <p className="text-tertiary text-h3">
           Waiting for the commissioner to start the draft…
         </p>
       )}
@@ -250,10 +250,10 @@ function WaitingRoom({ group, membership, members, isCommissioner, onStartDraft,
         <ModalShell onClose={() => setConfirmingScramble(false)}>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+              <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
                 Scramble the draft order?
               </p>
-              <p className="text-[#0a0a0a]/50 text-[15px]">
+              <p className="text-tertiary text-h3">
                 This randomly reshuffles the pick order. You can scramble as many
                 times as you like before starting the draft.
               </p>
@@ -261,13 +261,13 @@ function WaitingRoom({ group, membership, members, isCommissioner, onStartDraft,
             <div className="flex gap-2">
               <button
                 onClick={scrambleOrder}
-                className="flex-1 bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer"
+                className="flex-1 bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer"
               >
                 Scramble
               </button>
               <button
                 onClick={() => setConfirmingScramble(false)}
-                className="text-[14px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer px-4"
+                className="text-body font-medium uppercase tracking-label text-tertiary hover:text-primary bg-transparent border-none cursor-pointer px-4"
               >
                 Cancel
               </button>
@@ -291,18 +291,18 @@ function TeamCard({ team, isClickable, onClick }) {
       onKeyDown={isClickable ? (e => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.() }
       }) : undefined}
-      className={`rounded-[6px] bg-[#f0f0f0] p-2 flex flex-col gap-0.5 transition-all ${
+      className={`rounded-[6px] bg-subtle p-2 flex flex-col gap-0.5 transition-all ${
         isClickable
-          ? 'cursor-pointer hover:bg-[#e4e4e4] active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-[#0a0a0a]/30'
+          ? 'cursor-pointer hover:bg-grey-5 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-ink/30'
           : ''
       }`}
     >
       <span className="text-[22px] leading-none">{team.flag}</span>
-      <p className="text-[12px] font-semibold leading-tight truncate">{team.displayName ?? team.name}</p>
-      <p className="text-[10px] text-[#0a0a0a]/50">
+      <p className="text-small font-semibold leading-tight truncate">{team.displayName ?? team.name}</p>
+      <p className="text-micro text-tertiary">
         {group ? `Group ${group}` : '—'}
       </p>
-      <p className="text-[10px] text-[#0a0a0a]/40">
+      <p className="text-micro text-tertiary">
         #{team.fifaRank} · {MULTIPLIER_LABEL[team.tier]}
       </p>
     </div>
@@ -311,7 +311,7 @@ function TeamCard({ team, isClickable, onClick }) {
 
 function EmptySlot() {
   return (
-    <div className="rounded-[6px] border-2 border-dashed border-[#0a0a0a]/10 min-h-[76px]" />
+    <div className="rounded-[6px] border-2 border-dashed border-ink/10 min-h-[76px]" />
   )
 }
 
@@ -372,7 +372,7 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
       {/* Header */}
       <div className="flex flex-col gap-2">
         <h1
-          className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-none"
+          className="text-h1 lg:text-display font-semibold leading-none"
           style={{ letterSpacing: '-2.88px' }}
         >
           {isDone
@@ -382,25 +382,25 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
             : `${currentMember?.display_name ?? '…'} is picking`}
         </h1>
         {!isDone && (
-          <p className="text-[#0a0a0a]/50 text-[16px]">
+          <p className="text-tertiary text-h3">
             Pick {draftSession.current_pick_number} of {totalPicks}
             {' · '}{totalPicks - picks.length} picks remaining
           </p>
         )}
         {!isDone && countdown && !isPaused && (
-          <p className={`text-[40px] sm:text-[56px] font-semibold leading-none tabular-nums ${isUrgent ? 'text-red-500' : 'text-[#0a0a0a]/20'}`}>
+          <p className={`text-h1 font-semibold leading-none tabular-nums ${isUrgent ? 'text-danger' : 'text-ink/20'}`}>
             {countdown}
           </p>
         )}
-        {isPaused && <p className="text-[16px] text-[#0a0a0a]/50">Draft is paused.</p>}
+        {isPaused && <p className="text-h3 text-tertiary">Draft is paused.</p>}
         {canPick && (
-          <p className="text-[16px] text-[#0a0a0a]">
+          <p className="text-h3 text-primary">
             {pickingOnBehalf
               ? `Picking on behalf of ${currentMember?.display_name} — click a team on the right.`
               : 'Click a team on the right to make your pick.'}
           </p>
         )}
-        {pickError && <p className="text-red-500 text-[14px]">{pickError}</p>}
+        {pickError && <p className="text-danger text-body">{pickError}</p>}
       </div>
 
       {/* Commissioner controls */}
@@ -410,22 +410,22 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
             <>
               <button
                 onClick={isPaused ? onResume : onPause}
-                className="bg-[#e9e9e9] rounded-lg px-3 py-2 text-[13px] font-medium cursor-pointer hover:bg-[#d8d8d8] transition-colors"
+                className="bg-grey-5 rounded-lg px-3 py-2 text-body font-medium cursor-pointer hover:bg-grey-4 transition-colors"
               >
                 {isPaused ? 'Resume' : 'Pause'}
               </button>
               <button
                 onClick={onUndo}
                 disabled={picks.length === 0}
-                className="bg-[#e9e9e9] rounded-lg px-3 py-2 text-[13px] font-medium cursor-pointer hover:bg-[#d8d8d8] transition-colors disabled:opacity-40"
+                className="bg-grey-5 rounded-lg px-3 py-2 text-body font-medium cursor-pointer hover:bg-grey-4 transition-colors disabled:opacity-40"
               >
                 Undo
               </button>
               {!isMyTurn && !isPaused && (
                 <button
                   onClick={onTogglePickOnBehalf}
-                  className={`rounded-lg px-3 py-2 text-[13px] font-medium cursor-pointer transition-colors ${
-                    pickingOnBehalf ? 'bg-[#0a0a0a] text-white' : 'bg-[#e9e9e9] hover:bg-[#d8d8d8]'
+                  className={`rounded-lg px-3 py-2 text-body font-medium cursor-pointer transition-colors ${
+                    pickingOnBehalf ? 'bg-ink text-white' : 'bg-grey-5 hover:bg-grey-4'
                   }`}
                 >
                   {pickingOnBehalf ? 'Cancel' : `Pick for ${currentMember?.display_name ?? '…'}`}
@@ -434,7 +434,7 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
               {!isPaused && (
                 <button
                   onClick={onAutoDraft}
-                  className="bg-[#e9e9e9] rounded-lg px-3 py-2 text-[13px] font-medium cursor-pointer hover:bg-[#d8d8d8] transition-colors"
+                  className="bg-grey-5 rounded-lg px-3 py-2 text-body font-medium cursor-pointer hover:bg-grey-4 transition-colors"
                 >
                   Auto-draft
                 </button>
@@ -442,7 +442,7 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
               {!isPaused && draftSession.pick_timeout_seconds > 0 && (
                 <button
                   onClick={onResetTimer}
-                  className="bg-[#e9e9e9] rounded-lg px-3 py-2 text-[13px] font-medium cursor-pointer hover:bg-[#d8d8d8] transition-colors"
+                  className="bg-grey-5 rounded-lg px-3 py-2 text-body font-medium cursor-pointer hover:bg-grey-4 transition-colors"
                 >
                   Reset timer
                 </button>
@@ -450,7 +450,7 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
               {picks.length === 0 && (
                 <button
                   onClick={() => setConfirmingScramble(true)}
-                  className="bg-[#e9e9e9] rounded-lg px-3 py-2 text-[13px] font-medium cursor-pointer hover:bg-[#d8d8d8] transition-colors"
+                  className="bg-grey-5 rounded-lg px-3 py-2 text-body font-medium cursor-pointer hover:bg-grey-4 transition-colors"
                 >
                   Scramble order
                 </button>
@@ -459,7 +459,7 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
           )}
           <button
             onClick={() => setConfirmingReset(true)}
-            className="bg-red-50 text-red-600 rounded-lg px-3 py-2 text-[13px] font-medium cursor-pointer hover:bg-red-100 transition-colors"
+            className="bg-danger-subtle text-danger rounded-lg px-3 py-2 text-body font-medium cursor-pointer hover:bg-danger-subtle transition-colors"
           >
             Reset draft
           </button>
@@ -473,8 +473,8 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
         <div className="lg:w-[55%] flex flex-col">
           <div className="grid grid-cols-[1.5rem_minmax(0,9rem)_1fr] gap-x-2 gap-y-1 items-center mb-2">
             <span />
-            <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">Player</p>
-            <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">Picks</p>
+            <p className="text-micro font-medium uppercase tracking-label text-tertiary">Player</p>
+            <p className="text-micro font-medium uppercase tracking-label text-tertiary">Picks</p>
           </div>
 
           <div className="flex flex-col gap-1">
@@ -488,22 +488,22 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
                 <div
                   key={member.id}
                   className={`grid grid-cols-[1.5rem_minmax(0,9rem)_1fr] gap-x-2 items-start rounded-lg px-1 py-1 ${
-                    isCurrentPicker ? 'bg-[#f7f7f7]' : ''
+                    isCurrentPicker ? 'bg-subtle' : ''
                   }`}
                 >
                   {/* Pick number */}
-                  <p className="text-[11px] text-[#0a0a0a]/30 pt-1.5 text-right">{i + 1}</p>
+                  <p className="text-label text-ink/30 pt-1.5 text-right">{i + 1}</p>
 
                   {/* Name */}
                   <div className="pt-1.5 min-w-0">
-                    <p className={`text-[13px] font-semibold truncate ${isCurrentPicker ? '' : 'text-[#0a0a0a]'}`}>
+                    <p className={`text-body font-semibold truncate ${isCurrentPicker ? '' : 'text-primary'}`}>
                       {member.display_name}
                     </p>
                     {isMe && (
-                      <p className="text-[10px] text-[#0a0a0a]/40">You</p>
+                      <p className="text-micro text-tertiary">You</p>
                     )}
                     {isCurrentPicker && !isMe && (
-                      <p className="text-[10px] text-green-600">Picking…</p>
+                      <p className="text-micro text-success">Picking…</p>
                     )}
                   </div>
 
@@ -525,11 +525,11 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
 
         {/* ── Right: available teams ────────────────────────────────────── */}
         <div className="lg:w-[45%] flex flex-col gap-3">
-          <p className="text-[10px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">
+          <p className="text-micro font-medium uppercase tracking-label text-tertiary">
             {availableTeams.length} teams available
           </p>
           {availableTeams.length === 0 ? (
-            <p className="text-[14px] text-[#0a0a0a]/40">All teams have been drafted.</p>
+            <p className="text-body text-tertiary">All teams have been drafted.</p>
           ) : (
             <div className="grid grid-cols-2 gap-2">
               {availableTeams.map(team => (
@@ -554,21 +554,21 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
         <ModalShell onClose={() => setPendingPick(null)}>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+              <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
                 Confirm pick
               </p>
-              <p className="text-[#0a0a0a]/50 text-[15px]">
+              <p className="text-tertiary text-h3">
                 {pendingPick.onBehalf
                   ? `Pick this team for ${currentMember?.display_name}?`
                   : 'This pick is final and can’t be changed.'}
               </p>
             </div>
 
-            <div className="bg-[#f7f7f7] rounded-xl p-4 flex items-center gap-3">
+            <div className="bg-subtle rounded-xl p-4 flex items-center gap-3">
               <span className="text-[40px] leading-none">{pendingPick.team.flag}</span>
               <div className="flex flex-col gap-0.5 min-w-0">
-                <p className="text-[18px] font-semibold leading-tight truncate">{pendingPick.team.displayName ?? pendingPick.team.name}</p>
-                <p className="text-[12px] text-[#0a0a0a]/50">
+                <p className="text-h3 font-semibold leading-tight truncate">{pendingPick.team.displayName ?? pendingPick.team.name}</p>
+                <p className="text-small text-tertiary">
                   {TEAM_GROUPS[pendingPick.team.name] ? `Group ${TEAM_GROUPS[pendingPick.team.name]}` : '—'}
                   {' · '}#{pendingPick.team.fifaRank} · {MULTIPLIER_LABEL[pendingPick.team.tier]}
                 </p>
@@ -583,14 +583,14 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
                   setPendingPick(null)
                 }}
                 disabled={picking}
-                className="flex-1 bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+                className="flex-1 bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
               >
                 Confirm
               </button>
               <button
                 onClick={() => setPendingPick(null)}
                 disabled={picking}
-                className="text-[14px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer px-4"
+                className="text-body font-medium uppercase tracking-label text-tertiary hover:text-primary bg-transparent border-none cursor-pointer px-4"
               >
                 Cancel
               </button>
@@ -604,10 +604,10 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
         <ModalShell onClose={() => !scrambling && setConfirmingScramble(false)}>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+              <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
                 Scramble the draft order?
               </p>
-              <p className="text-[#0a0a0a]/50 text-[15px]">
+              <p className="text-tertiary text-h3">
                 This randomly reshuffles the pick order for everyone. Only possible
                 before the first pick is made. This can’t be undone.
               </p>
@@ -621,14 +621,14 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
                   setConfirmingScramble(false)
                 }}
                 disabled={scrambling}
-                className="flex-1 bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+                className="flex-1 bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
               >
                 {scrambling ? 'Scrambling…' : 'Scramble order'}
               </button>
               <button
                 onClick={() => setConfirmingScramble(false)}
                 disabled={scrambling}
-                className="text-[14px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer px-4"
+                className="text-body font-medium uppercase tracking-label text-tertiary hover:text-primary bg-transparent border-none cursor-pointer px-4"
               >
                 Cancel
               </button>
@@ -642,10 +642,10 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
         <ModalShell onClose={() => !resetting && setConfirmingReset(false)}>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+              <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
                 Reset the draft?
               </p>
-              <p className="text-[#0a0a0a]/50 text-[15px]">
+              <p className="text-tertiary text-h3">
                 This permanently deletes every pick and the pick order, and sends
                 everyone back to the waiting room. This can’t be undone.
               </p>
@@ -660,14 +660,14 @@ function DraftBoard({ group, membership, members, draftSession, draftOrder, pick
                   setConfirmingReset(false)
                 }}
                 disabled={resetting}
-                className="flex-1 bg-red-600 text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+                className="flex-1 bg-danger text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
               >
                 {resetting ? 'Resetting…' : 'Reset draft'}
               </button>
               <button
                 onClick={() => setConfirmingReset(false)}
                 disabled={resetting}
-                className="text-[14px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer px-4"
+                className="text-body font-medium uppercase tracking-label text-tertiary hover:text-primary bg-transparent border-none cursor-pointer px-4"
               >
                 Cancel
               </button>
@@ -1012,7 +1012,7 @@ export default function Draft({ context }) {
     setStarting(false)
   }
 
-  if (loading) return <p className="text-[#0a0a0a]/50 text-[16px]">Loading draft…</p>
+  if (loading) return <p className="text-tertiary text-h3">Loading draft…</p>
 
   if (!draftSession) {
     return (

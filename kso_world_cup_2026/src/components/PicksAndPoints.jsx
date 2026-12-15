@@ -50,24 +50,24 @@ function getTeamStats(teamName, results) {
 // ── Sub-components ────────────────────────────────────────────────────────────
 
 function TeamStatRow({ team, stats, dark, divider }) {
-  const muted = dark ? 'text-white/50' : 'text-[#0a0a0a]/50'
-  const border = dark ? 'border-white/10' : 'border-[#0a0a0a]/8'
+  const muted = dark ? 'text-white/50' : 'text-tertiary'
+  const border = dark ? 'border-white/10' : 'border-ink/8'
   return (
     <div className={`flex items-center gap-2 py-2 ${divider ? `border-t ${border}` : ''}`}>
       <span className="text-[16px] leading-none shrink-0">{team.flag}</span>
-      <p className={`flex-1 min-w-0 truncate text-[13px] font-semibold ${dark ? 'text-white' : ''}`}>
+      <p className={`flex-1 min-w-0 truncate text-body font-semibold ${dark ? 'text-white' : ''}`}>
         {team.displayName ?? team.name}
       </p>
       {/* W·D·L */}
-      <p className={`shrink-0 text-[11px] tabular-nums ${muted}`}>
+      <p className={`shrink-0 text-label tabular-nums ${muted}`}>
         {stats.W}W {stats.D}D {stats.L}L
       </p>
       {/* GF:GA */}
-      <p className={`shrink-0 w-12 text-right text-[11px] tabular-nums ${muted}`}>
+      <p className={`shrink-0 w-12 text-right text-label tabular-nums ${muted}`}>
         {stats.GF}:{stats.GA}
       </p>
       {/* points */}
-      <p className={`shrink-0 w-10 text-right text-[13px] font-semibold tabular-nums ${dark ? 'text-white' : ''}`}>
+      <p className={`shrink-0 w-10 text-right text-body font-semibold tabular-nums ${dark ? 'text-white' : ''}`}>
         {stats.pts}
       </p>
     </div>
@@ -77,21 +77,21 @@ function TeamStatRow({ team, stats, dark, divider }) {
 function MatchResultRow({ match, dark }) {
   const opponent = getTeamByName(match.opponent)
   const resultColour = match.result === 'W'
-    ? 'text-green-500'
+    ? 'text-success'
     : match.result === 'D'
-      ? dark ? 'text-white/30' : 'text-[#0a0a0a]/30'
-      : 'text-red-400'
+      ? dark ? 'text-white/30' : 'text-ink/30'
+      : 'text-danger'
 
   return (
-    <div className={`flex items-center gap-2 sm:gap-3 py-1.5 border-b last:border-0 ${dark ? 'border-white/8' : 'border-[#0a0a0a]/6'}`}>
-      <p className={`text-[10px] w-14 sm:w-24 shrink-0 truncate ${dark ? 'text-white/30' : 'text-[#0a0a0a]/40'}`}>{match.stage}</p>
+    <div className={`flex items-center gap-2 sm:gap-3 py-1.5 border-b last:border-0 ${dark ? 'border-white/8' : 'border-ink/6'}`}>
+      <p className={`text-micro w-14 sm:w-24 shrink-0 truncate ${dark ? 'text-white/30' : 'text-tertiary'}`}>{match.stage}</p>
       <span className="text-[15px] leading-none shrink-0">{opponent?.flag ?? '🏳️'}</span>
-      <p className={`text-[12px] flex-1 min-w-0 truncate ${dark ? 'text-white/70' : 'text-[#0a0a0a]/70'}`}>{opponent?.displayName ?? match.opponent}</p>
-      <p className={`text-[12px] font-mono tabular-nums shrink-0 ${dark ? 'text-white' : ''}`}>
+      <p className={`text-small flex-1 min-w-0 truncate ${dark ? 'text-white/70' : 'text-secondary'}`}>{opponent?.displayName ?? match.opponent}</p>
+      <p className={`text-small font-mono tabular-nums shrink-0 ${dark ? 'text-white' : ''}`}>
         {match.myScore}–{match.oppScore}
       </p>
-      <p className={`text-[11px] font-bold w-4 shrink-0 ${resultColour}`}>{match.result}</p>
-      <p className={`text-[12px] font-semibold w-10 text-right shrink-0 ${dark ? 'text-white' : ''}`}>
+      <p className={`text-label font-bold w-4 shrink-0 ${resultColour}`}>{match.result}</p>
+      <p className={`text-small font-semibold w-10 text-right shrink-0 ${dark ? 'text-white' : ''}`}>
         {match.pts > 0 ? `+${match.pts}` : '0'}
       </p>
     </div>
@@ -104,12 +104,12 @@ function TeamMatchList({ team, results, dark, divider }) {
     <div className={divider ? 'mb-4' : ''}>
       <div className="flex items-center gap-2 mb-1.5">
         <span className="text-[15px] leading-none">{team.flag}</span>
-        <p className={`text-[11px] font-semibold uppercase tracking-[0.06em] ${dark ? 'text-white/60' : 'text-[#0a0a0a]/50'}`}>
+        <p className={`text-label font-semibold uppercase tracking-[0.06em] ${dark ? 'text-white/60' : 'text-tertiary'}`}>
           {team.displayName ?? team.name}
         </p>
       </div>
       {matches.length === 0 ? (
-        <p className={`text-[12px] ${dark ? 'text-white/30' : 'text-[#0a0a0a]/30'}`}>No matches played yet</p>
+        <p className={`text-small ${dark ? 'text-white/30' : 'text-ink/30'}`}>No matches played yet</p>
       ) : (
         <div>
           {matches.map((m, i) => (
@@ -125,10 +125,10 @@ function PlayerCard({ rank, name, teams, results, isMe }) {
   const [expanded, setExpanded] = useState(false)
   const statsPerTeam = teams.map(t => getTeamStats(t.name, results))
   const total = statsPerTeam.reduce((s, st) => s + st.pts, 0)
-  const border = isMe ? 'border-white/10' : 'border-[#0a0a0a]/8'
+  const border = isMe ? 'border-white/10' : 'border-ink/8'
 
   return (
-    <div className={`rounded-lg overflow-hidden ${isMe ? 'bg-[#0a0a0a] text-white' : 'bg-[#f7f7f7]'}`}>
+    <div className={`rounded-lg overflow-hidden ${isMe ? 'bg-ink text-white' : 'bg-subtle'}`}>
 
       {/* Summary header — clickable */}
       <button
@@ -137,15 +137,15 @@ function PlayerCard({ rank, name, teams, results, isMe }) {
         aria-expanded={expanded}
         className="w-full flex items-center gap-3 px-3 py-3 text-left cursor-pointer bg-transparent border-none"
       >
-        <span className={`w-7 shrink-0 text-center text-[18px] font-semibold ${isMe ? 'text-white/40' : 'text-[#0a0a0a]/30'}`}>
+        <span className={`w-7 shrink-0 text-center text-h3 font-semibold ${isMe ? 'text-white/40' : 'text-ink/30'}`}>
           {rank}
         </span>
         <div className="flex-1 min-w-0">
-          <p className={`text-[15px] font-semibold leading-tight truncate ${isMe ? 'text-white' : ''}`}>{name}</p>
-          {isMe && <p className="text-[10px] text-white/50">You</p>}
+          <p className={`text-h3 font-semibold leading-tight truncate ${isMe ? 'text-white' : ''}`}>{name}</p>
+          {isMe && <p className="text-micro text-white/50">You</p>}
         </div>
-        <p className={`text-[22px] font-semibold tabular-nums shrink-0 ${isMe ? 'text-white' : ''}`}>{total}</p>
-        <span className={`shrink-0 text-[10px] ${isMe ? 'text-white/30' : 'text-[#0a0a0a]/30'}`}>
+        <p className={`text-h2 font-semibold tabular-nums shrink-0 ${isMe ? 'text-white' : ''}`}>{total}</p>
+        <span className={`shrink-0 text-micro ${isMe ? 'text-white/30' : 'text-ink/30'}`}>
           {expanded ? '▲' : '▼'}
         </span>
       </button>
@@ -153,7 +153,7 @@ function PlayerCard({ rank, name, teams, results, isMe }) {
       {/* Team stat rows */}
       <div className="px-3 pb-2">
         {teams.length === 0 ? (
-          <p className={`text-[12px] pb-2 ${isMe ? 'text-white/40' : 'text-[#0a0a0a]/40'}`}>No teams drafted yet</p>
+          <p className={`text-small pb-2 ${isMe ? 'text-white/40' : 'text-tertiary'}`}>No teams drafted yet</p>
         ) : (
           teams.map((team, i) => (
             <TeamStatRow
@@ -189,7 +189,7 @@ function Hero({ children }) {
   return (
     <div className="py-16 lg:py-[91px]">
       <h1
-        className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-none"
+        className="text-h1 lg:text-display font-semibold leading-none"
         style={{ letterSpacing: '-2.88px' }}
       >
         {children}
@@ -273,19 +273,19 @@ export default function PicksAndPoints({ context, onJoinLeague, onCreateLeague }
       <div>
         <Hero>Picks &amp; Points</Hero>
         <div className="flex flex-col gap-4 max-w-sm">
-          <p className="text-[16px] text-[#0a0a0a]/50">
+          <p className="text-h3 text-tertiary">
             Join or create a league to see picks and points.
           </p>
           <div className="flex gap-2">
             <button
               onClick={onJoinLeague}
-              className="flex-1 bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[13px] font-medium uppercase tracking-[0.08em] cursor-pointer"
+              className="flex-1 bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer"
             >
               Join a league
             </button>
             <button
               onClick={onCreateLeague}
-              className="flex-1 bg-[#e9e9e9] rounded-lg px-4 py-3 text-[13px] font-medium uppercase tracking-[0.08em] cursor-pointer hover:bg-[#e0e0e0] transition-colors"
+              className="flex-1 bg-grey-5 rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer hover:bg-grey-4 transition-colors"
             >
               Create a league
             </button>
@@ -299,7 +299,7 @@ export default function PicksAndPoints({ context, onJoinLeague, onCreateLeague }
     return (
       <div>
         <Hero>Picks &amp; Points</Hero>
-        <p className="text-[14px] text-[#0a0a0a]/50">Loading…</p>
+        <p className="text-body text-tertiary">Loading…</p>
       </div>
     )
   }
@@ -308,7 +308,7 @@ export default function PicksAndPoints({ context, onJoinLeague, onCreateLeague }
     return (
       <div>
         <Hero>Picks &amp; Points</Hero>
-        <p className="text-[14px] text-red-600">Couldn't load picks &amp; points — {error}</p>
+        <p className="text-body text-danger">Couldn't load picks &amp; points — {error}</p>
       </div>
     )
   }
@@ -338,7 +338,7 @@ export default function PicksAndPoints({ context, onJoinLeague, onCreateLeague }
     return (
       <div>
         <Hero>Picks &amp; Points</Hero>
-        <p className="text-[14px] text-[#0a0a0a]/50">
+        <p className="text-body text-tertiary">
           No picks yet — points will appear here once the draft is done.
         </p>
       </div>
@@ -353,7 +353,7 @@ export default function PicksAndPoints({ context, onJoinLeague, onCreateLeague }
       <Hero>{heroText}</Hero>
 
       {/* Legend */}
-      <div className="flex items-center justify-end gap-3 mb-2 pr-3 text-[10px] uppercase tracking-[0.08em] text-[#0a0a0a]/40">
+      <div className="flex items-center justify-end gap-3 mb-2 pr-3 text-micro uppercase tracking-label text-tertiary">
         <span>W·D·L</span>
         <span>GF:GA</span>
         <span className="w-10 text-right">Pts</span>

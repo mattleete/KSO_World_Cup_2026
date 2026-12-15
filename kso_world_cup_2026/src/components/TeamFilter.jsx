@@ -39,8 +39,8 @@ export function useTeamFilter(myTeamNames) {
 
   const chip = (label, on, onClick) => (
     <button onClick={onClick}
-      className={`text-[11px] font-medium uppercase tracking-[0.08em] rounded-lg px-3 py-2 cursor-pointer transition-colors border-none ${
-        on ? 'bg-[#0a0a0a] text-white' : 'bg-[#f0f0f0] text-[#0a0a0a]/60 hover:bg-[#e6e6e6]'
+      className={`text-label font-medium uppercase tracking-label rounded-lg px-3 py-2 cursor-pointer transition-colors border-none ${
+        on ? 'bg-ink text-white' : 'bg-subtle text-secondary hover:bg-grey-5'
       }`}>
       {label}
     </button>
@@ -53,17 +53,17 @@ export function useTeamFilter(myTeamNames) {
         {chip(`Countries${selected.size ? ` · ${selected.size}` : ''} ${open ? '▲' : '▾'}`, selected.size > 0, () => setOpen(o => !o))}
         {active && (
           <button onClick={clearAll}
-            className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40 hover:text-[#0a0a0a]/70 px-2 py-2 cursor-pointer bg-transparent border-none">
+            className="text-label font-medium uppercase tracking-label text-tertiary hover:text-secondary px-2 py-2 cursor-pointer bg-transparent border-none">
             Clear
           </button>
         )}
       </div>
       {open && (
-        <div className="bg-[#f7f7f7] rounded-lg p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-2.5 max-h-[42vh] overflow-y-auto">
+        <div className="bg-subtle rounded-lg p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-2.5 max-h-[42vh] overflow-y-auto">
           {sortedTeams.map(t => (
-            <label key={t.id} className="flex items-center gap-2 text-[13px] cursor-pointer min-w-0">
+            <label key={t.id} className="flex items-center gap-2 text-body cursor-pointer min-w-0">
               <input type="checkbox" checked={selected.has(t.name)} onChange={() => toggleTeam(t.name)}
-                className="accent-[#0a0a0a] shrink-0 w-4 h-4 cursor-pointer" />
+                className="accent-ink shrink-0 w-4 h-4 cursor-pointer" />
               <span className="text-[15px] leading-none shrink-0">{t.flag}</span>
               <span className="truncate">{t.displayName ?? t.name}</span>
             </label>
