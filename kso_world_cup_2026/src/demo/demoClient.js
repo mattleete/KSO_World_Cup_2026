@@ -40,7 +40,7 @@ const pgError = (message, code = 'P0001') => ({ message, code, details: null, hi
 
 export function createDemoClient() {
   let db = createSeed()
-  let role = 'admin'
+  let role = 'player'
   const channels = new Set()
   const authListeners = new Set()
   const userMeta = {}
