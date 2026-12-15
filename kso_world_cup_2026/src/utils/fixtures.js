@@ -1,5 +1,6 @@
 import { getTeamByName } from '../data/teams'
 import { resultKey } from './results'
+import { now, nowDate } from './clock'
 
 // ── Manual score overlay ────────────────────────────────────────────────────
 // Overlay manually-entered scores onto the API fixture list (manual wins).
@@ -27,9 +28,9 @@ export function aestDateKey(date) {
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000
-export function todayKey()     { return aestDay.format(new Date()) }
-export function tomorrowKey()  { return aestDay.format(new Date(Date.now() + DAY_MS)) }
-export function yesterdayKey() { return aestDay.format(new Date(Date.now() - DAY_MS)) }
+export function todayKey()     { return aestDay.format(nowDate()) }
+export function tomorrowKey()  { return aestDay.format(new Date(now() + DAY_MS)) }
+export function yesterdayKey() { return aestDay.format(new Date(now() - DAY_MS)) }
 
 // ── Match classification ────────────────────────────────────────────────────
 export function isLive(match) {
@@ -90,9 +91,9 @@ export function toAESTTimeLabel(dateStr) {
 }
 
 /** "in 3d", "in 2h 14m", "in 45m" — or null if the date is past/missing. */
-export function formatCountdown(dateStr, now = Date.now()) {
+export function formatCountdown(dateStr, nowMs = now()) {
   if (!dateStr) return null
-  const diff = new Date(dateStr).getTime() - now
+  const diff = new Date(dateStr).getTime() - nowMs
   if (diff <= 0) return null
   const mins = Math.floor(diff / 60000)
   const days = Math.floor(mins / 1440)

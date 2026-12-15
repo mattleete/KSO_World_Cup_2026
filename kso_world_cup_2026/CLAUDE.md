@@ -12,6 +12,13 @@ A fantasy World Cup tracker and live draft tool. Groups of friends each do a sna
 - `vite.config.js` has `base: '/'` (custom domain serves from root); `public/CNAME` (occypicks.com) is baked into every build so the GitHub Pages custom domain survives each deploy
 - Font: Instrument Sans (Google Fonts, variable font, `font-variation-settings: "'wdth' 100"`)
 
+## Demo mode (portfolio prototype)
+`src/config.js` → `DEMO_MODE` (default `true`; override per build with `VITE_DEMO_MODE=true|false`).
+- **On:** no login. Visitors land in a made-up 24-player league with the real 2026 results (`src/demo/wc2026-matches.json`, from openfootball, public domain). A bar above the nav (`src/demo/DemoBar.jsx`) switches between viewing as a player (Sam) or the admin (Matt: commissioner + score superadmin) and resets the data.
+- `src/lib/supabase.js` swaps in `src/demo/demoClient.js`, an in-memory fake of the Supabase client: table queries, every RPC in `supabase/functions.sql` (ported to JS), realtime events and auth. **Nothing is sent to Supabase**; changes live in memory until reload or Reset. Other players are bots that auto-pick after 1.5s when it's their turn.
+- The app's clock (`src/utils/clock.js`) starts at `DEMO_START` (mid round of 32, a live match) and runs forward; the match feed is cut at that moment in `src/demo/seed.js`. Draft pick timers use real time.
+- **Off:** the real app (magic-link login, Supabase). Needs the `.env` values below. When adding a Supabase call or RPC, add it to `demoClient.js` too.
+
 ## Key commands
 ```
 npm run dev      # local dev server

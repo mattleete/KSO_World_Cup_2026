@@ -115,6 +115,9 @@ export default function Admin({ context, session }) {
   const seen = new Set()
   const gameRows = []
   for (const f of fixtures) {
+    // Knockout games whose teams aren't decided yet can't be scored, and would
+    // all share one key.
+    if (!f.team1 || !f.team2) continue
     const k = resultKey(f.team1, f.team2, f.stage)
     const m = manualByKey.get(k)
     gameRows.push({

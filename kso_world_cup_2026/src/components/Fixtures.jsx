@@ -1,3 +1,4 @@
+import { now, nowDate } from '../utils/clock'
 import { useFixtureData } from '../hooks/useFixtureData'
 import CollapsibleSection from './CollapsibleSection'
 import { MatchGrid, MatchDateGroups } from './MatchCard'
@@ -29,7 +30,7 @@ export default function Fixtures({ context }) {
   const showTomorrow  = todayUpcoming.length === 0
   const topDayKey     = showTomorrow ? tomorrow : today
   const topTitle      = showTomorrow ? "Tomorrow's matches" : "Today's matches"
-  const topDateLabel  = shortDayLabel(new Date(Date.now() + (showTomorrow ? DAY_MS : 0)))
+  const topDateLabel  = shortDayLabel(new Date(now() + (showTomorrow ? DAY_MS : 0)))
   const topMatches = apply(
     fixtures
       .filter(m => aestDateKey(m.date) === topDayKey && (showTomorrow || !isPlayed(m)))
@@ -44,9 +45,9 @@ export default function Fixtures({ context }) {
 
   const teamsLabel = m => `${m.team1 ? getDisplayName(m.team1) : 'TBC'} vs ${m.team2 ? getDisplayName(m.team2) : 'TBC'}`
 
-  const now = new Date()
+  const current = nowDate()
   const liveMatch = fixtures.find(isLive)
-  const nextMatch = fixtures.find(m => m.score1 == null && m.date && new Date(m.date) > now)
+  const nextMatch = fixtures.find(m => m.score1 == null && m.date && new Date(m.date) > current)
   const heroText = liveMatch
     ? `LIVE: ${teamsLabel(liveMatch)}`
     : nextMatch

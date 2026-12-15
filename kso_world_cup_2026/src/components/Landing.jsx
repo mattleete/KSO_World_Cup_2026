@@ -1,3 +1,4 @@
+import { nowDate } from '../utils/clock'
 import { useState, useEffect, useRef } from 'react'
 import Octopus, { LEGS as OCCY_LEGS, TENT_LEN, N_SUCKERS } from './Octopus'
 import { TEAMS } from '../data/teams'
@@ -25,7 +26,7 @@ const TENT_BASE_HW = 18      // tentacle half-width at the base (thick, connects
 const TENT_TIP_HW = 5        // tentacle half-width at the tip
 
 function daysUntil(date) {
-  return Math.ceil((date - new Date()) / (1000 * 60 * 60 * 24))
+  return Math.ceil((date - nowDate()) / (1000 * 60 * 60 * 24))
 }
 
 // Top-left keep-out zone — flags must never spawn or settle here. Sized as a

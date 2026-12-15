@@ -14,6 +14,7 @@ import GroupFlow from './components/GroupFlow'
 import Draft from './components/Draft'
 import Admin from './components/Admin'
 import { SUPERADMIN_EMAIL } from './utils/results'
+import { DEMO_MODE } from './config'
 
 // Capture auth callback params before Supabase cleans the URL.
 // PKCE flow uses ?code=, implicit flow uses #access_token=
@@ -27,8 +28,10 @@ const initialInviteCode = params.get('invite')
 
 // modal state: null | 'login' | 'onboarding' | 'editName' | 'joinLeague' | 'createLeague' | 'myLeagues'
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState(null)
+export default function App({ initialTab = null, onActiveTabChange }) {
+  // Demo mode skips login, so open straight onto the league rather than the
+  // landing page (the logo still goes there).
+  const [activeTab, setActiveTab] = useState(DEMO_MODE ? (initialTab ?? 'picks') : null)
   const [session, setSession] = useState(undefined) // undefined = loading, null = logged out
   const [context, setContext] = useState(null)       // { group, membership } once ready
   const [inviteCode] = useState(initialInviteCode)
@@ -59,6 +62,8 @@ export default function App() {
     })
     return () => subscription.unsubscribe()
   }, [])
+
+  useEffect(() => { onActiveTabChange?.(activeTab) }, [activeTab, onActiveTabChange])
 
   // Auto-load context when session is available and user has memberships
   useEffect(() => {
@@ -161,7 +166,7 @@ export default function App() {
         displayName={displayName}
         leagueName={context?.group?.name}
         showAdmin={showAdmin}
-        onSignOut={() => supabase.auth.signOut()}
+        onSignOut={DEMO_MODE ? null : () => supabase.auth.signOut()}
         onLoginClick={() => setModal('login')}
         onEditName={() => setModal('editName')}
         onJoinLeague={() => setModal('joinLeague')}

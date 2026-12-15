@@ -96,13 +96,17 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
                       {label}
                     </button>
                   ))}
-                  <div className="border-t border-default" />
-                  <button
-                    onClick={() => { onSignOut(); setDropdownOpen(false) }}
-                    className="w-full text-left px-4 py-3 text-body text-tertiary hover:text-primary hover:bg-subtle cursor-pointer bg-transparent border-none transition-colors"
-                  >
-                    Log out
-                  </button>
+                  {onSignOut && (
+                    <>
+                      <div className="border-t border-default" />
+                      <button
+                        onClick={() => { onSignOut(); setDropdownOpen(false) }}
+                        className="w-full text-left px-4 py-3 text-body text-tertiary hover:text-primary hover:bg-subtle cursor-pointer bg-transparent border-none transition-colors"
+                      >
+                        Log out
+                      </button>
+                    </>
+                  )}
                 </div>
               )}
             </div>
@@ -173,12 +177,12 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
                     {label}
                   </button>
                 ))}
-                <button
+                {onSignOut && <button
                   onClick={() => { onSignOut(); setMenuOpen(false) }}
                   className="text-left py-5 text-h1 font-semibold leading-none tracking-[-0.02em] text-ink/30 bg-transparent border-none cursor-pointer mt-4"
                 >
                   Log out
-                </button>
+                </button>}
               </>
             ) : (
               <button
