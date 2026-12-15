@@ -39,13 +39,13 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
 
   return (
     <>
-      <nav className="sticky top-0 z-50 bg-[#f7f7f7] h-16 flex items-center justify-between px-8 lg:px-16">
+      <nav className="sticky top-0 z-50 bg-subtle h-16 flex items-center justify-between px-8 lg:px-16">
         {/* Left side — active league name when logged in; otherwise empty
             (the spacer keeps the right-hand controls right-aligned) */}
         {loggedIn && leagueName ? (
           <button
             onClick={handleLogoClick}
-            className="text-[16px] font-semibold tracking-[-0.01em] text-[#0a0a0a] shrink-0 bg-transparent border-none cursor-pointer p-0 truncate max-w-[60%]"
+            className="text-h3 font-semibold tracking-[-0.01em] text-primary shrink-0 bg-transparent border-none cursor-pointer p-0 truncate max-w-[60%]"
           >
             {leagueName}
           </button>
@@ -60,10 +60,10 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
               <button
                 key={tab.id}
                 onClick={() => handleTabChange(tab.id)}
-                className={`shrink-0 text-[11px] font-medium uppercase tracking-[0.08em] transition-opacity cursor-pointer bg-transparent border-none p-2 ${
+                className={`shrink-0 text-label font-medium uppercase tracking-label transition-opacity cursor-pointer bg-transparent border-none p-2 ${
                   activeTab === tab.id
-                    ? 'text-[#0a0a0a]'
-                    : 'text-[#0a0a0a]/40 hover:text-[#0a0a0a]/70'
+                    ? 'text-primary'
+                    : 'text-tertiary hover:text-secondary'
                 }`}
               >
                 {tab.label}
@@ -74,14 +74,14 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setDropdownOpen(o => !o)}
-                className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/70 hover:text-[#0a0a0a] transition-opacity cursor-pointer bg-transparent border-none p-2"
+                className="flex items-center gap-2 text-label font-medium uppercase tracking-label text-secondary hover:text-primary transition-opacity cursor-pointer bg-transparent border-none p-2"
               >
                 <span>⚽</span>
                 <span>{displayName}</span>
-                <span className="text-[#0a0a0a]/30">▾</span>
+                <span className="text-ink/30">▾</span>
               </button>
               {dropdownOpen && (
-                <div className="absolute right-0 top-full mt-1 bg-white border border-[#e9e9e9] rounded-lg shadow-sm min-w-[160px] overflow-hidden">
+                <div className="absolute right-0 top-full mt-1 bg-white border border-default rounded-lg shadow-sm min-w-[160px] overflow-hidden">
                   {[
                     { label: 'Update name',    action: onEditName    },
                     { label: 'Join a league',  action: onJoinLeague  },
@@ -91,15 +91,15 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
                     <button
                       key={label}
                       onClick={() => { action(); setDropdownOpen(false) }}
-                      className="w-full text-left px-4 py-3 text-[13px] text-[#0a0a0a]/60 hover:text-[#0a0a0a] hover:bg-[#f7f7f7] cursor-pointer bg-transparent border-none transition-colors"
+                      className="w-full text-left px-4 py-3 text-body text-secondary hover:text-primary hover:bg-subtle cursor-pointer bg-transparent border-none transition-colors"
                     >
                       {label}
                     </button>
                   ))}
-                  <div className="border-t border-[#e9e9e9]" />
+                  <div className="border-t border-default" />
                   <button
                     onClick={() => { onSignOut(); setDropdownOpen(false) }}
-                    className="w-full text-left px-4 py-3 text-[13px] text-[#0a0a0a]/40 hover:text-[#0a0a0a] hover:bg-[#f7f7f7] cursor-pointer bg-transparent border-none transition-colors"
+                    className="w-full text-left px-4 py-3 text-body text-tertiary hover:text-primary hover:bg-subtle cursor-pointer bg-transparent border-none transition-colors"
                   >
                     Log out
                   </button>
@@ -113,7 +113,7 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
         {!loggedIn && session !== undefined && (
           <button
             onClick={onLoginClick}
-            className="block text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a] border border-[#0a0a0a]/20 rounded-lg px-4 py-2 cursor-pointer hover:border-[#0a0a0a]/60 bg-transparent transition-colors"
+            className="block text-label font-medium uppercase tracking-label text-primary border border-ink/20 rounded-lg px-4 py-2 cursor-pointer hover:border-ink/60 bg-transparent transition-colors"
           >
             Log in →
           </button>
@@ -128,14 +128,14 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
           >
             {menuOpen ? (
               <>
-                <span className="block w-5 h-[2px] bg-[#0a0a0a] rounded rotate-45 translate-y-[3.5px]" />
-                <span className="block w-5 h-[2px] bg-[#0a0a0a] rounded -rotate-45 -translate-y-[3.5px]" />
+                <span className="block w-5 h-[2px] bg-ink rounded rotate-45 translate-y-[3.5px]" />
+                <span className="block w-5 h-[2px] bg-ink rounded -rotate-45 -translate-y-[3.5px]" />
               </>
             ) : (
               <>
-                <span className="block w-5 h-[2px] bg-[#0a0a0a] rounded" />
-                <span className="block w-5 h-[2px] bg-[#0a0a0a] rounded" />
-                <span className="block w-5 h-[2px] bg-[#0a0a0a] rounded" />
+                <span className="block w-5 h-[2px] bg-ink rounded" />
+                <span className="block w-5 h-[2px] bg-ink rounded" />
+                <span className="block w-5 h-[2px] bg-ink rounded" />
               </>
             )}
           </button>
@@ -152,8 +152,8 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
                   <button
                     key={tab.id}
                     onClick={() => handleTabChange(tab.id)}
-                    className={`text-left py-5 text-[32px] font-semibold leading-none tracking-[-0.02em] border-b border-[#e9e9e9] bg-transparent border-x-0 border-t-0 cursor-pointer ${
-                      activeTab === tab.id ? 'text-[#0a0a0a]' : 'text-[#0a0a0a]/30'
+                    className={`text-left py-5 text-h1 font-semibold leading-none tracking-[-0.02em] border-b border-default bg-transparent border-x-0 border-t-0 cursor-pointer ${
+                      activeTab === tab.id ? 'text-primary' : 'text-ink/30'
                     }`}
                   >
                     {tab.label}
@@ -168,14 +168,14 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
                   <button
                     key={label}
                     onClick={() => { action(); setMenuOpen(false) }}
-                    className="text-left py-4 text-[22px] font-semibold leading-none tracking-[-0.02em] border-b border-[#e9e9e9] bg-transparent border-x-0 border-t-0 cursor-pointer text-[#0a0a0a]/30 hover:text-[#0a0a0a]/60"
+                    className="text-left py-4 text-h2 font-semibold leading-none tracking-[-0.02em] border-b border-default bg-transparent border-x-0 border-t-0 cursor-pointer text-ink/30 hover:text-secondary"
                   >
                     {label}
                   </button>
                 ))}
                 <button
                   onClick={() => { onSignOut(); setMenuOpen(false) }}
-                  className="text-left py-5 text-[32px] font-semibold leading-none tracking-[-0.02em] text-[#0a0a0a]/30 bg-transparent border-none cursor-pointer mt-4"
+                  className="text-left py-5 text-h1 font-semibold leading-none tracking-[-0.02em] text-ink/30 bg-transparent border-none cursor-pointer mt-4"
                 >
                   Log out
                 </button>
@@ -183,7 +183,7 @@ export default function Nav({ activeTab, onTabChange, onLogoClick, session, disp
             ) : (
               <button
                 onClick={() => { onLoginClick(); setMenuOpen(false) }}
-                className="text-left py-5 text-[32px] font-semibold leading-none tracking-[-0.02em] text-[#0a0a0a] bg-transparent border-none cursor-pointer"
+                className="text-left py-5 text-h1 font-semibold leading-none tracking-[-0.02em] text-primary bg-transparent border-none cursor-pointer"
               >
                 Log in →
               </button>

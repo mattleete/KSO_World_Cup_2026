@@ -9,7 +9,7 @@ const GROUPS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L']
 const byDateDesc = (a, b) => (b.date ? new Date(b.date) : -Infinity) - (a.date ? new Date(a.date) : -Infinity)
 
 function EmptyNote({ children }) {
-  return <p className="text-[13px] text-[#0a0a0a]/40">{children}</p>
+  return <p className="text-body text-tertiary">{children}</p>
 }
 
 export default function Results({ context }) {
@@ -28,13 +28,13 @@ export default function Results({ context }) {
   return (
     <div>
       <div className="py-16 lg:py-[91px]">
-        <h1 className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-none" style={{ letterSpacing: '-2.88px' }}>
+        <h1 className="text-h1 lg:text-display font-semibold leading-none" style={{ letterSpacing: '-2.88px' }}>
           Results
         </h1>
       </div>
 
-      {loading && <p className="text-[14px] text-[#0a0a0a]/50">Loading results…</p>}
-      {error && <p className="text-[14px] text-red-600">Could not load results — {error}</p>}
+      {loading && <p className="text-body text-tertiary">Loading results…</p>}
+      {error && <p className="text-body text-danger">Could not load results — {error}</p>}
 
       {!loading && !error && (
         <div className="pb-16 flex flex-col gap-10">

@@ -4,10 +4,10 @@ import { TEAMS } from '../data/teams'
 import { resultKey } from '../utils/results'
 import { ModalShell } from './AccountModals'
 
-const titleCls  = 'text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]'
-const subCls    = 'text-[#0a0a0a]/50 text-[15px]'
-const inputCls  = 'bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20'
-const primaryCls = 'bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40'
+const titleCls  = 'text-h2 font-semibold leading-[1.1] tracking-[-0.02em]'
+const subCls    = 'text-tertiary text-h3'
+const inputCls  = 'bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20'
+const primaryCls = 'bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40'
 
 // ── Confirm dialog (destructive actions) ───────────────────────────────────────
 // onConfirm is async and returns an error string (or null on success). On
@@ -31,14 +31,14 @@ export function ConfirmModal({ title, body, confirmLabel = 'Confirm', onConfirm,
           <p className={titleCls}>{title}</p>
           {body && <p className={subCls}>{body}</p>}
         </div>
-        {error && <p className="text-red-500 text-[14px]">{error}</p>}
+        {error && <p className="text-danger text-body">{error}</p>}
         <div className="flex gap-2">
           <button onClick={onClose} disabled={busy}
-            className="flex-1 bg-[#e9e9e9] rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer hover:bg-[#e0e0e0] transition-colors disabled:opacity-40">
+            className="flex-1 bg-grey-5 rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer hover:bg-grey-4 transition-colors disabled:opacity-40">
             Cancel
           </button>
           <button onClick={go} disabled={busy}
-            className="flex-1 bg-red-600 text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40">
+            className="flex-1 bg-danger text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40">
             {busy ? 'Working…' : confirmLabel}
           </button>
         </div>
@@ -70,7 +70,7 @@ export function EditMemberNameModal({ member, groupId, onSaved, onClose }) {
       <form onSubmit={submit} className="flex flex-col gap-6">
         <p className={titleCls}>Rename player</p>
         <input value={name} onChange={e => setName(e.target.value)} autoFocus className={inputCls} />
-        {error && <p className="text-red-500 text-[14px]">{error}</p>}
+        {error && <p className="text-danger text-body">{error}</p>}
         <button type="submit" disabled={busy || !name.trim()} className={primaryCls}>
           {busy ? 'Saving…' : 'Save name'}
         </button>
@@ -105,7 +105,7 @@ export function EditPickModal({ pick, ownerByTeamId, onSaved, onClose }) {
             Pick a team. If another player owns it, the two will swap.
           </p>
         </div>
-        {error && <p className="text-red-500 text-[14px]">{error}</p>}
+        {error && <p className="text-danger text-body">{error}</p>}
         <div className="grid grid-cols-2 gap-1.5 max-h-[50vh] overflow-y-auto pr-1">
           {TEAMS.map(t => {
             const owner = ownerByTeamId.get(t.id)
@@ -116,16 +116,16 @@ export function EditPickModal({ pick, ownerByTeamId, onSaved, onClose }) {
                 onClick={() => choose(t.id)}
                 disabled={busy}
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-left cursor-pointer disabled:opacity-50 transition-colors ${
-                  isCurrent ? 'bg-[#0a0a0a] text-white' : 'bg-[#f0f0f0] hover:bg-[#e6e6e6]'
+                  isCurrent ? 'bg-ink text-white' : 'bg-subtle hover:bg-grey-5'
                 }`}
               >
                 <span className="text-[18px] leading-none">{t.flag}</span>
                 <span className="flex flex-col min-w-0">
-                  <span className="text-[12px] font-semibold truncate">{t.displayName ?? t.name}</span>
+                  <span className="text-small font-semibold truncate">{t.displayName ?? t.name}</span>
                   {owner && !isCurrent && (
-                    <span className="text-[10px] text-[#0a0a0a]/40 truncate">{owner}</span>
+                    <span className="text-micro text-tertiary truncate">{owner}</span>
                   )}
-                  {isCurrent && <span className="text-[10px] text-white/50">Current</span>}
+                  {isCurrent && <span className="text-micro text-white/50">Current</span>}
                 </span>
               </button>
             )
@@ -162,16 +162,16 @@ export function AddPickModal({ member, groupId, availableTeams, onAdded, onClose
           <p className={titleCls}>Add teams for {member.display_name}</p>
           <p className={subCls}>Only undrafted teams are shown. Add as many as you like, then close.</p>
         </div>
-        {error && <p className="text-red-500 text-[14px]">{error}</p>}
+        {error && <p className="text-danger text-body">{error}</p>}
         {availableTeams.length === 0 ? (
-          <p className="text-[14px] text-[#0a0a0a]/50">No undrafted teams are left to assign.</p>
+          <p className="text-body text-tertiary">No undrafted teams are left to assign.</p>
         ) : (
           <div className="grid grid-cols-2 gap-1.5 max-h-[50vh] overflow-y-auto pr-1">
             {availableTeams.map(t => (
               <button key={t.id} onClick={() => choose(t.id)} disabled={busy}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-left cursor-pointer disabled:opacity-50 transition-colors bg-[#f0f0f0] hover:bg-[#e6e6e6]">
+                className="flex items-center gap-2 rounded-lg px-3 py-2 text-left cursor-pointer disabled:opacity-50 transition-colors bg-subtle hover:bg-grey-5">
                 <span className="text-[18px] leading-none">{t.flag}</span>
-                <span className="text-[12px] font-semibold truncate">{t.displayName ?? t.name}</span>
+                <span className="text-small font-semibold truncate">{t.displayName ?? t.name}</span>
               </button>
             ))}
           </div>
@@ -260,7 +260,7 @@ export function ScoreModal({ prefill = {}, manual = [], onSaved, onClose }) {
             placeholder="Stage (e.g. Group A, Round of 16)" className={inputCls} />
         </div>
 
-        {error && <p className="text-red-500 text-[14px]">{error}</p>}
+        {error && <p className="text-danger text-body">{error}</p>}
         <button type="submit" disabled={busy} className={primaryCls}>
           {busy ? 'Saving…' : 'Save score'}
         </button>

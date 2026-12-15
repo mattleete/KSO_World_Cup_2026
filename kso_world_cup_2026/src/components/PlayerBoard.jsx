@@ -12,14 +12,14 @@ function daysUntil(date) {
 
 function PlayerCard({ name, rank, teamScores, total }) {
   return (
-    <div className="bg-[#e9e9e9] rounded-[4px] p-2 flex flex-col gap-2">
+    <div className="bg-grey-5 rounded-[4px] p-2 flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <p className="text-[24px] font-semibold leading-[1.1] tracking-[-0.02em]">{name}</p>
-        <p className="text-[24px] font-semibold leading-[1.1] tracking-[-0.02em]">Rank {rank}</p>
+        <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">{name}</p>
+        <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">Rank {rank}</p>
       </div>
 
       {teamScores.length === 0 && (
-        <p className="text-[14px] text-[#0a0a0a]/40">No teams drafted yet</p>
+        <p className="text-body text-tertiary">No teams drafted yet</p>
       )}
 
       {teamScores.map(({ team, points }) => {
@@ -28,16 +28,16 @@ function PlayerCard({ name, rank, teamScores, total }) {
           <div key={team.id} className="flex items-center justify-between">
             <div className="flex items-center gap-3 min-w-0">
               <span className="text-lg shrink-0">{team.flag}</span>
-              <p className="text-[14px] leading-[1.7] tracking-[-0.03em] truncate">{team.name}</p>
+              <p className="text-body leading-[1.7] tracking-[-0.03em] truncate">{team.name}</p>
             </div>
-            <p className="text-[14px] leading-[1.7] tracking-[-0.03em] shrink-0 ml-2">{points}</p>
+            <p className="text-body leading-[1.7] tracking-[-0.03em] shrink-0 ml-2">{points}</p>
           </div>
         )
       })}
 
       <div className="flex items-center justify-end gap-3">
-        <p className="text-[14px] leading-[1.7] tracking-[-0.03em]">Total points</p>
-        <p className="text-[14px] leading-[1.7] tracking-[-0.03em] font-semibold">{total}</p>
+        <p className="text-body leading-[1.7] tracking-[-0.03em]">Total points</p>
+        <p className="text-body leading-[1.7] tracking-[-0.03em] font-semibold">{total}</p>
       </div>
     </div>
   )
@@ -116,11 +116,11 @@ export default function PlayerBoard({ context }) {
     return (
       <div>
         <div className="py-16 lg:py-[91px]">
-          <h1 className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-none" style={{ letterSpacing: '-2.88px' }}>
+          <h1 className="text-h1 lg:text-display font-semibold leading-none" style={{ letterSpacing: '-2.88px' }}>
             KSO Picks & Points
           </h1>
         </div>
-        <p className="text-[16px] text-[#0a0a0a]/50">
+        <p className="text-h3 text-tertiary">
           Log in and join a group to see the leaderboard.
         </p>
       </div>
@@ -130,13 +130,13 @@ export default function PlayerBoard({ context }) {
   return (
     <div>
       <div className="py-16 lg:py-[91px]">
-        <h1 className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-none" style={{ letterSpacing: '-2.88px' }}>
+        <h1 className="text-h1 lg:text-display font-semibold leading-none" style={{ letterSpacing: '-2.88px' }}>
           {heroText}
         </h1>
       </div>
 
-      {loading && <p className="text-[14px] text-[#0a0a0a]/50">Calculating scores…</p>}
-      {error && <p className="text-[14px] text-red-600">Could not load results — {error}</p>}
+      {loading && <p className="text-body text-tertiary">Calculating scores…</p>}
+      {error && <p className="text-body text-danger">Could not load results — {error}</p>}
 
       {!loading && !error && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">

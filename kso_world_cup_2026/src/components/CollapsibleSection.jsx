@@ -13,14 +13,14 @@ export default function CollapsibleSection({ title, count, defaultOpen = true, c
         className="flex items-center justify-between w-full text-left bg-transparent border-none cursor-pointer p-0 group"
       >
         <span className="flex items-baseline gap-2">
-          <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40 group-hover:text-[#0a0a0a]/70 transition-colors">
+          <span className="text-label font-medium uppercase tracking-label text-tertiary group-hover:text-secondary transition-colors">
             {title}
           </span>
           {count != null && (
-            <span className="text-[11px] font-medium text-[#0a0a0a]/30">{count}</span>
+            <span className="text-label font-medium text-ink/30">{count}</span>
           )}
         </span>
-        <span className="text-[10px] text-[#0a0a0a]/30">{open ? '▲' : '▼'}</span>
+        <span className="text-micro text-ink/30">{open ? '▲' : '▼'}</span>
       </button>
       {open && children}
     </div>

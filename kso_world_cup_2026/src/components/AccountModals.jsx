@@ -24,7 +24,7 @@ export function ModalShell({ onClose, children }) {
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-5 text-[#0a0a0a]/30 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer text-[22px] leading-none transition-colors"
+          className="absolute top-4 right-5 text-ink/30 hover:text-primary bg-transparent border-none cursor-pointer text-h2 leading-none transition-colors"
           aria-label="Close"
         >
           ×
@@ -66,7 +66,7 @@ export function EditNameModal({ currentName, onDone, onClose }) {
   return (
     <ModalShell onClose={onClose}>
       <div className="flex flex-col gap-6">
-        <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+        <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
           Update your name
         </p>
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
@@ -76,13 +76,13 @@ export function EditNameModal({ currentName, onDone, onClose }) {
             value={name}
             onChange={e => setName(e.target.value)}
             autoFocus
-            className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20"
+            className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20"
           />
-          {error && <p className="text-red-500 text-[14px]">{error}</p>}
+          {error && <p className="text-danger text-body">{error}</p>}
           <button
             type="submit"
             disabled={loading || !name.trim()}
-            className="bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+            className="bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
           >
             {loading ? 'Saving…' : 'Save name'}
           </button>
@@ -136,10 +136,10 @@ export function JoinLeagueModal({ user, displayName, onDone, onClose }) {
     <ModalShell onClose={onClose}>
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
-          <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+          <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
             Join a league
           </p>
-          <p className="text-[#0a0a0a]/50 text-[15px]">
+          <p className="text-tertiary text-h3">
             Enter the invite code your friend shared with you.
           </p>
         </div>
@@ -151,7 +151,7 @@ export function JoinLeagueModal({ user, displayName, onDone, onClose }) {
             onChange={e => setCode(e.target.value.toUpperCase())}
             required
             autoFocus
-            className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20 tracking-wider"
+            className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20 tracking-wider"
           />
           <input
             type="text"
@@ -159,13 +159,13 @@ export function JoinLeagueModal({ user, displayName, onDone, onClose }) {
             value={name}
             onChange={e => setName(e.target.value)}
             required
-            className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20"
+            className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20"
           />
-          {error && <p className="text-red-500 text-[14px]">{error}</p>}
+          {error && <p className="text-danger text-body">{error}</p>}
           <button
             type="submit"
             disabled={loading || !code.trim() || !name.trim()}
-            className="bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+            className="bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
           >
             {loading ? 'Joining…' : 'Join league'}
           </button>
@@ -213,10 +213,10 @@ export function CreateLeagueModal({ user, displayName, onDone, onClose }) {
     <ModalShell onClose={onClose}>
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
-          <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+          <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
             Create a league
           </p>
-          <p className="text-[#0a0a0a]/50 text-[15px]">
+          <p className="text-tertiary text-h3">
             You'll get an invite code to share with your group.
           </p>
         </div>
@@ -228,13 +228,13 @@ export function CreateLeagueModal({ user, displayName, onDone, onClose }) {
             onChange={e => setGroupName(e.target.value)}
             required
             autoFocus
-            className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20"
+            className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20"
           />
-          {error && <p className="text-red-500 text-[14px]">{error}</p>}
+          {error && <p className="text-danger text-body">{error}</p>}
           <button
             type="submit"
             disabled={loading || !groupName.trim()}
-            className="bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+            className="bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
           >
             {loading ? 'Creating…' : 'Create league'}
           </button>

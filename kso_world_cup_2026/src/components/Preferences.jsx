@@ -51,28 +51,28 @@ function SortableTeamRow({ team, rank, isPicked }) {
           isPicked
             ? 'cursor-not-allowed'
             : isDragging
-              ? 'cursor-grabbing bg-[#0a0a0a]/5'
-              : 'cursor-grab active:cursor-grabbing hover:bg-[#0a0a0a]/5'
+              ? 'cursor-grabbing bg-ink/5'
+              : 'cursor-grab active:cursor-grabbing hover:bg-ink/5'
         }`}
       >
-        <span className="block w-5 h-[2px] bg-[#0a0a0a]/40 rounded" />
-        <span className="block w-5 h-[2px] bg-[#0a0a0a]/40 rounded" />
-        <span className="block w-5 h-[2px] bg-[#0a0a0a]/40 rounded" />
+        <span className="block w-5 h-[2px] bg-ink/40 rounded" />
+        <span className="block w-5 h-[2px] bg-ink/40 rounded" />
+        <span className="block w-5 h-[2px] bg-ink/40 rounded" />
       </div>
 
       {/* Rank number */}
-      <p className="text-[13px] text-[#0a0a0a]/30 w-6 shrink-0 tabular-nums">{rank}</p>
+      <p className="text-body text-ink/30 w-6 shrink-0 tabular-nums">{rank}</p>
 
       {/* Team info */}
-      <div className="bg-[#e9e9e9] rounded-[4px] px-3 flex items-center gap-3 flex-1 h-full min-w-0">
+      <div className="bg-grey-5 rounded-[4px] px-3 flex items-center gap-3 flex-1 h-full min-w-0">
         <span className="text-[28px] leading-none shrink-0">{team.flag}</span>
-        <p className="text-[18px] font-semibold leading-[1.1] tracking-[-0.02em] truncate min-w-0 flex-1">{team.displayName ?? team.name}</p>
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0 text-[12px] text-[#0a0a0a]/40">
+        <p className="text-h3 font-semibold leading-[1.1] tracking-[-0.02em] truncate min-w-0 flex-1">{team.displayName ?? team.name}</p>
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0 text-small text-tertiary">
           <div className="flex flex-col items-end leading-tight tabular-nums">
             <span>Group {TEAM_GROUPS[team.name] ?? '—'}</span>
             <span>Rank: {team.fifaRank}</span>
           </div>
-          <span className="text-[#0a0a0a]/60 font-medium w-6 text-right">{getMultiplier(team.tier)}x</span>
+          <span className="text-secondary font-medium w-6 text-right">{getMultiplier(team.tier)}x</span>
         </div>
       </div>
     </div>
@@ -144,7 +144,7 @@ export default function Preferences({ membership, pickedTeamIds = [] }) {
     setSaving(false)
   }
 
-  if (loading) return <p className="text-[#0a0a0a]/50 text-[14px]">Loading preferences…</p>
+  if (loading) return <p className="text-tertiary text-body">Loading preferences…</p>
 
   const teams = order.map(id => TEAMS.find(t => t.id === id)).filter(Boolean)
 
@@ -152,20 +152,20 @@ export default function Preferences({ membership, pickedTeamIds = [] }) {
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#0a0a0a]/40">
+          <p className="text-label font-medium uppercase tracking-label text-tertiary">
             My draft preferences
           </p>
-          <p className="text-[13px] text-[#0a0a0a]/50 mt-1">
+          <p className="text-body text-tertiary mt-1">
             Drag to reorder. If you're not online when it's your turn, the top available team will be auto-drafted.
           </p>
         </div>
         <button
           onClick={handleSave}
           disabled={saving}
-          className={`shrink-0 ml-4 rounded-lg px-4 py-2 text-[13px] font-medium uppercase tracking-[0.08em] cursor-pointer transition-colors disabled:opacity-40 ${
+          className={`shrink-0 ml-4 rounded-lg px-4 py-2 text-body font-medium uppercase tracking-label cursor-pointer transition-colors disabled:opacity-40 ${
             saved
-              ? 'bg-[#e9e9e9] text-[#0a0a0a]/50'
-              : 'bg-[#0a0a0a] text-white'
+              ? 'bg-grey-5 text-tertiary'
+              : 'bg-ink text-white'
           }`}
         >
           {saving ? 'Saving…' : saved ? 'Saved' : 'Save order'}
@@ -173,7 +173,7 @@ export default function Preferences({ membership, pickedTeamIds = [] }) {
       </div>
 
       {error && (
-        <p className="text-[13px] text-red-600">Couldn't save your order — {error}. Please try again.</p>
+        <p className="text-body text-danger">Couldn't save your order — {error}. Please try again.</p>
       )}
 
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>

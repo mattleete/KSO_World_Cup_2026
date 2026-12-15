@@ -718,7 +718,7 @@ export default function Landing() {
 
       <h1
         ref={textRef}
-        className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-none"
+        className="text-h1 lg:text-display font-semibold leading-none"
         style={{ position: 'absolute', bottom: 32, left: 0, right: 0, textAlign: 'center', letterSpacing: '-2.88px', zIndex: 2 }}
       >
         {heroContent}

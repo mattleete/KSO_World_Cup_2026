@@ -45,10 +45,10 @@ function CreateLeague({ user, onJoined }) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <p className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.1] tracking-[-0.02em]">
+        <p className="text-h1 lg:text-display font-semibold leading-[1.1] tracking-[-0.02em]">
           Create a league
         </p>
-        <p className="text-[#0a0a0a]/50 text-[16px]">
+        <p className="text-tertiary text-h3">
           You'll get an invite code to share with your friends.
         </p>
       </div>
@@ -60,7 +60,7 @@ function CreateLeague({ user, onJoined }) {
           value={leagueName}
           onChange={e => setLeagueName(e.target.value)}
           required
-          className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20"
+          className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20"
         />
         <input
           type="text"
@@ -68,13 +68,13 @@ function CreateLeague({ user, onJoined }) {
           value={displayName}
           onChange={e => setDisplayName(e.target.value)}
           required
-          className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20"
+          className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20"
         />
-        {error && <p className="text-red-500 text-[14px]">{error}</p>}
+        {error && <p className="text-danger text-body">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+          className="bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
         >
           {loading ? 'Creating…' : 'Create league'}
         </button>
@@ -124,10 +124,10 @@ function JoinLeague({ user, prefillCode, onJoined }) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <p className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.1] tracking-[-0.02em]">
+        <p className="text-h1 lg:text-display font-semibold leading-[1.1] tracking-[-0.02em]">
           Join a league
         </p>
-        <p className="text-[#0a0a0a]/50 text-[16px]">
+        <p className="text-tertiary text-h3">
           Enter the invite code your friend shared with you.
         </p>
       </div>
@@ -139,7 +139,7 @@ function JoinLeague({ user, prefillCode, onJoined }) {
           value={inviteCode}
           onChange={e => setInviteCode(e.target.value.toUpperCase())}
           required
-          className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20 tracking-wider"
+          className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20 tracking-wider"
         />
         <input
           type="text"
@@ -147,13 +147,13 @@ function JoinLeague({ user, prefillCode, onJoined }) {
           value={displayName}
           onChange={e => setDisplayName(e.target.value)}
           required
-          className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20"
+          className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20"
         />
-        {error && <p className="text-red-500 text-[14px]">{error}</p>}
+        {error && <p className="text-danger text-body">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+          className="bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
         >
           {loading ? 'Joining…' : 'Join league'}
         </button>
@@ -168,10 +168,10 @@ function PickLeague({ memberships, onSelect, onCreateNew, onJoinNew }) {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <p className="text-[40px] sm:text-[56px] lg:text-[72px] font-semibold leading-[1.1] tracking-[-0.02em]">
+        <p className="text-h1 lg:text-display font-semibold leading-[1.1] tracking-[-0.02em]">
           Your leagues
         </p>
-        <p className="text-[#0a0a0a]/50 text-[16px]">
+        <p className="text-tertiary text-h3">
           Pick a league to continue to the draft.
         </p>
       </div>
@@ -181,23 +181,23 @@ function PickLeague({ memberships, onSelect, onCreateNew, onJoinNew }) {
           <button
             key={m.group_id}
             onClick={() => onSelect(m)}
-            className="bg-[#e9e9e9] rounded-lg px-4 py-4 text-left cursor-pointer hover:bg-[#e0e0e0] transition-colors"
+            className="bg-grey-5 rounded-lg px-4 py-4 text-left cursor-pointer hover:bg-grey-4 transition-colors"
           >
-            <p className="text-[16px] font-semibold text-[#0a0a0a]">{m.groups.name}</p>
-            <p className="text-[13px] text-[#0a0a0a]/50">Playing as {m.display_name}</p>
+            <p className="text-h3 font-semibold text-primary">{m.groups.name}</p>
+            <p className="text-body text-tertiary">Playing as {m.display_name}</p>
           </button>
         ))}
 
         <div className="flex gap-2 mt-2">
           <button
             onClick={onJoinNew}
-            className="flex-1 bg-[#e9e9e9] rounded-lg px-4 py-3 text-[13px] font-medium uppercase tracking-[0.08em] cursor-pointer hover:bg-[#e0e0e0] transition-colors"
+            className="flex-1 bg-grey-5 rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer hover:bg-grey-4 transition-colors"
           >
             Join another
           </button>
           <button
             onClick={onCreateNew}
-            className="flex-1 bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[13px] font-medium uppercase tracking-[0.08em] cursor-pointer"
+            className="flex-1 bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer"
           >
             Create new
           </button>
@@ -253,7 +253,7 @@ export default function GroupFlow({ user, inviteCode, onReady }) {
   }
 
   if (step === 'loading') {
-    return <p className="text-[#0a0a0a]/50 text-[16px]">Loading…</p>
+    return <p className="text-tertiary text-h3">Loading…</p>
   }
 
   if (step === 'pick') {

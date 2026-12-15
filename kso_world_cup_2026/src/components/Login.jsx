@@ -46,7 +46,7 @@ export default function LoginModal({ inviteCode, onClose }) {
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-5 text-[#0a0a0a]/30 hover:text-[#0a0a0a] bg-transparent border-none cursor-pointer text-[22px] leading-none transition-colors"
+          className="absolute top-4 right-5 text-ink/30 hover:text-primary bg-transparent border-none cursor-pointer text-h2 leading-none transition-colors"
           aria-label="Close"
         >
           ×
@@ -54,22 +54,22 @@ export default function LoginModal({ inviteCode, onClose }) {
 
         {sent ? (
           <div className="flex flex-col gap-3">
-            <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+            <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
               Check your email
             </p>
-            <p className="text-[#0a0a0a]/50 text-[15px] leading-relaxed">
+            <p className="text-tertiary text-h3 leading-relaxed">
               We sent a magic link to{' '}
-              <span className="text-[#0a0a0a]">{email}</span>.
+              <span className="text-primary">{email}</span>.
               Click it to log in — no password needed.
             </p>
           </div>
         ) : (
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <p className="text-[26px] font-semibold leading-[1.1] tracking-[-0.02em]">
+              <p className="text-h2 font-semibold leading-[1.1] tracking-[-0.02em]">
                 Log in
               </p>
-              <p className="text-[#0a0a0a]/50 text-[15px]">
+              <p className="text-tertiary text-h3">
                 Enter your email and we'll send you a magic link — no password needed.
               </p>
             </div>
@@ -82,13 +82,13 @@ export default function LoginModal({ inviteCode, onClose }) {
                 onChange={e => setEmail(e.target.value)}
                 required
                 autoFocus
-                className="bg-[#e9e9e9] rounded-lg px-4 py-3 text-[16px] text-[#0a0a0a] placeholder:text-[#0a0a0a]/40 outline-none focus:ring-2 focus:ring-[#0a0a0a]/20"
+                className="bg-grey-5 rounded-lg px-4 py-3 text-h3 text-primary placeholder:text-tertiary outline-none focus:ring-2 focus:ring-ink/20"
               />
-              {error && <p className="text-red-500 text-[14px]">{error}</p>}
+              {error && <p className="text-danger text-body">{error}</p>}
               <button
                 type="submit"
                 disabled={loading}
-                className="bg-[#0a0a0a] text-white rounded-lg px-4 py-3 text-[14px] font-medium uppercase tracking-[0.08em] cursor-pointer disabled:opacity-40"
+                className="bg-ink text-white rounded-lg px-4 py-3 text-body font-medium uppercase tracking-label cursor-pointer disabled:opacity-40"
               >
                 {loading ? 'Sending…' : 'Send magic link'}
               </button>
