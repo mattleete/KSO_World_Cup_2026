@@ -14,6 +14,8 @@ const envValue = import.meta.env.VITE_DEMO_MODE
 export const DEMO_MODE = envValue ? envValue === 'true' : DEFAULT_DEMO_MODE
 
 // The moment the demo pretends it is when a visitor arrives (then the clock
-// runs normally). 55 minutes into Germany v Paraguay in the round of 32, so
-// Fixtures has a live match, more later today, and the knockouts still to come.
-export const DEMO_START = '2026-06-29T21:25:00Z'
+// runs normally). The evening after the final (20 July 2026, AEST), so the
+// tournament is finished: every result is in and the league has a winner.
+// For a mid-tournament demo use e.g. '2026-06-29T21:25:00Z' (a live round of
+// 32 match, Germany v Paraguay).
+export const DEMO_START = '2026-07-20T08:00:00Z'

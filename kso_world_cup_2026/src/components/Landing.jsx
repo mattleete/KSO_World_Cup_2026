@@ -2,8 +2,8 @@ import { nowDate } from '../utils/clock'
 import { useState, useEffect, useRef } from 'react'
 import Octopus, { LEGS as OCCY_LEGS, TENT_LEN, N_SUCKERS } from './Octopus'
 import { TEAMS } from '../data/teams'
+import { WC_START, WC_END, WC_CHAMPION } from '../data/tournament'
 
-const WC_START = new Date('2026-06-11T00:00:00+10:00') // AEST
 
 // Layout constants — sync with Octopus viewBox (-50 0 300 270) rendered at 240px.
 // The viewBox has 50u of horizontal padding each side so tentacles can fan out
@@ -190,7 +190,8 @@ export default function Landing({ onEnter }) {
     ? <>The world cup starts in<br className="sm:hidden" /> {days} days</>
     : days === 1 ? 'The world cup starts tomorrow'
     : days === 0 ? 'The world cup starts today'
-    : 'The world cup is underway'
+    : nowDate() < WC_END ? 'The world cup is underway'
+    : <>The world cup is finished.<br /> {WC_CHAMPION} won!</>
 
   const heroRef    = useRef(null)
   const occyRef    = useRef(null)

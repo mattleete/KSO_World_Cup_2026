@@ -4,6 +4,7 @@ import CollapsibleSection from './CollapsibleSection'
 import { MatchGrid, MatchDateGroups } from './MatchCard'
 import { useTeamFilter } from './TeamFilter'
 import { getDisplayName } from '../data/teams'
+import { WC_END, WC_CHAMPION } from '../data/tournament'
 import {
   aestDateKey, todayKey, tomorrowKey, shortDayLabel,
   isLive, isPlayed, isGroupStage, isKnockout, bothTeamsKnown,
@@ -48,7 +49,11 @@ export default function Fixtures({ context }) {
   const current = nowDate()
   const liveMatch = fixtures.find(isLive)
   const nextMatch = fixtures.find(m => m.score1 == null && m.date && new Date(m.date) > current)
-  const heroText = liveMatch
+  const isOver = current >= WC_END
+  const finalMatch = fixtures.find(m => m.stage === 'Final')
+  const heroText = isOver
+    ? 'The world cup is finished'
+    : liveMatch
     ? `LIVE: ${teamsLabel(liveMatch)}`
     : nextMatch
       ? `Next up: ${teamsLabel(nextMatch)}`
@@ -74,6 +79,14 @@ export default function Fixtures({ context }) {
 
       {!loading && !error && (
         <div className="pb-16 flex flex-col gap-10">
+          {isOver ? (
+            <CollapsibleSection title="The final" defaultOpen>
+              <p className="text-body text-secondary mb-4">
+                {WC_CHAMPION} are world champions. Every match is in Results.
+              </p>
+              {finalMatch && grid([finalMatch])}
+            </CollapsibleSection>
+          ) : (<>
           {FilterBar}
 
           <CollapsibleSection title={`${topTitle} · ${topDateLabel}`} count={topMatches.length} defaultOpen>
@@ -87,6 +100,7 @@ export default function Fixtures({ context }) {
           <CollapsibleSection title="Upcoming knockout stage" count={upcomingKnockout.length} defaultOpen={false}>
             {upcomingKnockout.length ? datedGrid(upcomingKnockout) : <EmptyNote>Knockout matchups are set once the group stage finishes.</EmptyNote>}
           </CollapsibleSection>
+          </>)}
         </div>
       )}
     </div>
