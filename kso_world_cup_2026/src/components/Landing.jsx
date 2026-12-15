@@ -183,7 +183,7 @@ function applyFlagColors(root, emoji) {
   })
 }
 
-export default function Landing() {
+export default function Landing({ onEnter }) {
   const days = daysUntil(WC_START)
   // On mobile the countdown form breaks after "in" so "X days" sits on its own line.
   const heroContent = days > 1
@@ -720,10 +720,23 @@ export default function Landing() {
       <h1
         ref={textRef}
         className="text-h1 lg:text-display font-semibold leading-none"
-        style={{ position: 'absolute', bottom: 32, left: 0, right: 0, textAlign: 'center', letterSpacing: '-2.88px', zIndex: 2 }}
+        style={{ position: 'absolute', bottom: onEnter ? 112 : 32, left: 0, right: 0, textAlign: 'center', letterSpacing: '-2.88px', zIndex: 2 }}
       >
         {heroContent}
       </h1>
+
+      {/* Demo mode: the way into the prototype. Its own layer above Occy and
+          the flags so it's always clickable. */}
+      {onEnter && (
+        <div style={{ position: 'absolute', bottom: 40, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 5, pointerEvents: 'none' }}>
+          <button
+            onClick={onEnter}
+            className="pointer-events-auto rounded-full bg-ink text-white px-8 py-4 text-body font-medium border-none cursor-pointer transition-opacity hover:opacity-80"
+          >
+            Enter prototype
+          </button>
+        </div>
+      )}
     </div>
   )
 }
