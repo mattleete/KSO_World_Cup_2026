@@ -158,7 +158,8 @@ export default function App({ initialTab = null, onActiveTabChange }) {
 
   return (
     <div className="min-h-screen bg-white">
-      <Nav
+      {/* Demo enter page is just Occy, the headline and the button: no nav. */}
+      {!(DEMO_MODE && activeTab === null) && <Nav
         activeTab={activeTab}
         onTabChange={setActiveTab}
         onLogoClick={() => setActiveTab(null)}
@@ -172,7 +173,7 @@ export default function App({ initialTab = null, onActiveTabChange }) {
         onJoinLeague={() => setModal('joinLeague')}
         onCreateLeague={() => setModal('createLeague')}
         onMyLeagues={() => setModal('myLeagues')}
-      />
+      />}
       <main className="px-8 lg:px-[68px] py-16 lg:py-[91px]">
         {renderTab()}
       </main>
