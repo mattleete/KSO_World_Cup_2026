@@ -43,7 +43,7 @@ export default function Rules() {
             <p className="text-label font-medium uppercase tracking-label text-tertiary">
               {rule.heading}
             </p>
-            <p className="text-h2 font-semibold leading-[1.3] tracking-[-0.01em] whitespace-pre-line">
+            <p className="text-h3 font-semibold leading-[1.3] tracking-[-0.01em] whitespace-pre-line">
               {rule.body}
             </p>
           </div>
