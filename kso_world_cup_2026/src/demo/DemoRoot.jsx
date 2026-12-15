@@ -5,12 +5,14 @@ import DemoBar from './DemoBar'
 
 // Demo mode wraps the app with the View as / Reset bar. Switching role or
 // resetting remounts the app (key) so it reloads as the other person, while
-// keeping the tab you were on.
+// keeping the tab you were on. The bar is hidden on the landing page.
 export default function DemoRoot() {
   const [role, setRole] = useState(() => supabase.demo.getRole())
-  const [mount, setMount] = useState({ version: 0, tab: 'picks' })
-  const tabRef = useRef('picks')
-  const handleTab = useCallback(tab => { tabRef.current = tab }, [])
+  // Starts on the octopus landing page (tab null); its button enters the app.
+  const [mount, setMount] = useState({ version: 0, tab: null })
+  const [onLanding, setOnLanding] = useState(true)
+  const tabRef = useRef(null)
+  const handleTab = useCallback(tab => { tabRef.current = tab; setOnLanding(tab === null) }, [])
 
   function remount(nextRole) {
     const tab = nextRole === 'player' && tabRef.current === 'admin' ? 'picks' : tabRef.current
@@ -19,7 +21,7 @@ export default function DemoRoot() {
 
   return (
     <>
-      <DemoBar
+      {!onLanding && <DemoBar
         role={role}
         onRoleChange={next => {
           if (next === role) return
@@ -28,7 +30,7 @@ export default function DemoRoot() {
           remount(next)
         }}
         onReset={() => { supabase.demo.reset(); remount(role) }}
-      />
+      />}
       <App key={mount.version} initialTab={mount.tab} onActiveTabChange={handleTab} />
     </>
   )

@@ -31,7 +31,7 @@ const initialInviteCode = params.get('invite')
 export default function App({ initialTab = null, onActiveTabChange }) {
   // Demo mode skips login, so open straight onto the league rather than the
   // landing page (the logo still goes there).
-  const [activeTab, setActiveTab] = useState(DEMO_MODE ? (initialTab ?? 'picks') : null)
+  const [activeTab, setActiveTab] = useState(initialTab)
   const [session, setSession] = useState(undefined) // undefined = loading, null = logged out
   const [context, setContext] = useState(null)       // { group, membership } once ready
   const [inviteCode] = useState(initialInviteCode)
@@ -101,7 +101,7 @@ export default function App({ initialTab = null, onActiveTabChange }) {
   }
 
   function renderTab() {
-    if (activeTab === null) return <Landing />
+    if (activeTab === null) return <Landing onEnter={DEMO_MODE ? () => setActiveTab('picks') : undefined} />
 
     if (activeTab === 'picks') {
       if (session === undefined) return null

@@ -3,6 +3,8 @@ import { supabase } from '../lib/supabase'
 import { getTeamById, getTeamByName } from '../data/teams'
 import { loadAllResults } from '../utils/results'
 import { calcMatchPoints } from '../utils/scoring'
+import { nowDate } from '../utils/clock'
+import { WC_END } from '../data/tournament'
 import { DUMMY_RESULTS } from '../data/dummyResults'
 import { DUMMY_DRAFT_PLAYERS, DUMMY_ALL_PICKS } from '../data/dummyFixtures'
 
@@ -346,7 +348,9 @@ export default function PicksAndPoints({ context, onJoinLeague, onCreateLeague }
   }
 
   const leader = players[0]
-  const heroText = leader?.total > 0 ? `${leader.display_name} is leading` : 'Picks & Points'
+  const heroText = !(leader?.total > 0) ? 'Picks & Points'
+    : nowDate() >= WC_END ? `${leader.display_name} won!`
+    : `${leader.display_name} is leading`
 
   return (
     <div>
